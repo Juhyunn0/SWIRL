@@ -1,0 +1,190 @@
+/* ==========================================================================
+   SWIRL project page
+   Base styles follow the UMI-Underwater / Nerfies template (Bulma 0.9.1).
+   ========================================================================== */
+
+:root {
+  /* Placeholder water. These are pre-overlay values: the 40% black .overlay
+     darkens them to the same deep teal as the UMI-Underwater teaser. */
+  --water-glow: #39dcd6;
+  --water-shallow: #10b3b8;
+  --water-mid: #08848f;
+  --water-deep: #04404f;
+  --light: 205, 255, 250;           /* RGB triplet for eddies and light rays */
+
+  --title-font: 'Google Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --body-font: 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body {
+  font-family: var(--body-font);
+}
+
+.publication-title {
+  font-family: var(--title-font);
+}
+
+.link-block a {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero.is-link.swirl-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--water-deep);
+}
+
+.hero.is-fullheight.swirl-hero {
+  min-height: 100vh;
+  min-height: 100svh;               /* fits under mobile browser toolbars */
+}
+
+.swirl-hero .hero-body {
+  padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.hero-body,
+.hero-head,
+.hero-foot {
+  z-index: 2;                       /* text above the overlay */
+}
+
+.swirl-title.title {
+  font-size: clamp(4.25rem, 19vw, 10rem);
+  line-height: 1.125;
+}
+
+.swirl-subtitle.subtitle {
+  font-size: clamp(1.4rem, 5.14vw - 0.81rem, 3.3rem);   /* the reference's 3.3rem from ~1260px up */
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* One block per phrase: Chrome does not balance lines that follow a <br>. */
+.swirl-subtitle > span {
+  display: block;
+}
+
+/* ---------- Placeholder water background ---------- */
+
+.hero-water {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(140% 85% at 50% -20%, var(--water-glow) 0%, rgba(57, 220, 214, 0) 60%),
+    linear-gradient(180deg, var(--water-shallow) 0%, var(--water-mid) 55%, var(--water-deep) 100%);
+}
+
+/* Eddies: comet-shaped arcs of light on concentric rings. Inner rings turn
+   faster than outer ones, so together they read as a slow vortex. */
+.hero-water .eddy {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: 50%;
+  background: conic-gradient(from var(--phase),
+      rgba(var(--light), 0) 0deg,
+      rgba(var(--light), var(--alpha)) 120deg,
+      rgba(var(--light), 0) 124deg);
+  -webkit-mask-image: radial-gradient(closest-side, transparent calc(100% - var(--band)), #000 calc(100% - var(--band) * 0.55), transparent 100%);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - var(--band)), #000 calc(100% - var(--band) * 0.55), transparent 100%);
+  animation: eddy-spin var(--speed) linear infinite;
+  will-change: transform;
+}
+
+.hero-water .eddy-1 { --size: min(48vmax, 900px);  --band: 12%; --speed: 40s;  --phase: 0deg;   --alpha: 0.30; }
+.hero-water .eddy-2 { --size: min(74vmax, 1400px); --band: 8%;  --speed: 58s;  --phase: 100deg; --alpha: 0.24; }
+.hero-water .eddy-3 { --size: min(102vmax, 1950px); --band: 6%; --speed: 78s;  --phase: 200deg; --alpha: 0.18; }
+.hero-water .eddy-4 { --size: min(132vmax, 2500px); --band: 5%; --speed: 100s; --phase: 290deg; --alpha: 0.13; }
+
+/* The outer ring only reaches the viewport on very large screens and near-square
+   windows; elsewhere it would be the biggest GPU layer while drawing nothing. */
+.hero-water .eddy-4 { display: none; }
+@media (min-width: 2000px), (min-height: 2000px), (min-aspect-ratio: 100/132) and (max-aspect-ratio: 132/100) {
+  .hero-water .eddy-4 { display: block; }
+}
+
+/* Sunlight falling through the surface. */
+.hero-water .rays {
+  position: absolute;
+  top: -10%;
+  left: -25%;
+  right: -25%;
+  height: 80%;
+  background:
+    repeating-linear-gradient(98deg, rgba(var(--light), 0) 0 5%, rgba(var(--light), 0.9) 6%, rgba(var(--light), 0) 8% 13%),
+    repeating-linear-gradient(82deg, rgba(var(--light), 0) 0 8%, rgba(var(--light), 0.6) 9%, rgba(var(--light), 0) 11% 19%);
+  opacity: 0.1;
+  filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 5%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 5%, transparent 100%);
+  transform-origin: 50% 0;
+  animation: rays-sway 18s ease-in-out infinite alternate;
+}
+
+@keyframes eddy-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rays-sway {
+  from { transform: skewX(-7deg); }
+  to { transform: skewX(7deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-water .eddy,
+  .hero-water .rays {
+    animation: none;
+    will-change: auto;              /* a still picture needs no GPU layers */
+  }
+}
+
+/* Once a teaser video is added it covers the placeholder; the overlay stays on top. */
+.swirl-hero .hero-video {
+  z-index: 0;
+}
+
+.swirl-hero .hero-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                /* Bulma's video{max-width:100%} would otherwise letterbox the clip */
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+
+.footer a {
+  color: #2160c4;                   /* 5.7:1 on the footer background (WCAG AA) */
+  text-decoration: underline;       /* links don't rely on color alone */
+  text-underline-offset: 0.15em;
+}
+
+.footer a:hover {
+  color: #363636;
+}
