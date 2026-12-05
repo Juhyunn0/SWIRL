@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SWIRL | Trained Dry, Deployed Wet: Precise Underwater Manipulation from Land Demonstrations and Simulation</title>
+  <title>Swim-out-of-Sim: Precise and Robust Underwater Manipulation with Sim-to-Real Controller</title>
   <meta name="description"
-    content="SWIRL - Trained Dry, Deployed Wet: Precise Underwater Manipulation from Land Demonstrations and Simulation">
-  <meta name="keywords" content="Robotics, Underwater Manipulation, Learning from Demonstration, Simulation">
+    content="Swim-out-of-Sim: Precise and Robust Underwater Manipulation with Sim-to-Real Controller">
+  <meta name="keywords" content="Robotics, Underwater Manipulation, Sim-to-Real, Simulation">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SWIRL">
+  <meta property="og:title" content="Swim-out-of-Sim">
   <meta property="og:description"
-    content="Trained Dry, Deployed Wet: Precise Underwater Manipulation from Land Demonstrations and Simulation">
+    content="Precise and Robust Underwater Manipulation with Sim-to-Real Controller">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#167777">
 
@@ -53,9 +53,11 @@
 
       <!-- Paper / arXiv / Video / Code links: fill in the hrefs, then delete the two comment lines around the block below.
            As on UMI-Underwater, this bar only shows at 1024px and wider (Bulma hides .navbar-menu below that).
-           For phones and portrait tablets, add a row of .link-block buttons under the title with class is-hidden-desktop. -->
+           For phones and portrait tablets, add a row of .link-block buttons under the title with class is-hidden-desktop.
+           The cover is sized to fit one screen, so also subtract the bar's height (3.25rem), and the button row's,
+           in .swirl-teaser's max-width in static/css/index.css; otherwise the figure ends below the fold. -->
       <!--
-      <div class="hero-head is-hidden-mobile">
+      <div class="hero-head is-hidden-touch">
         <header class="navbar">
           <div class="container is-size-5">
             <div class="navbar-menu">
@@ -73,12 +75,42 @@
 
       <div class="hero-body">
         <div class="container has-text-centered">
-          <h1 class="title publication-title swirl-title">SWIRL</h1>
+          <h1 class="title publication-title swirl-title">Swim-out-of-Sim</h1>
           <p class="subtitle publication-title swirl-subtitle">
-            <span>Trained Dry, Deployed Wet:</span>
-            <span>Precise Underwater Manipulation from<br class="is-hidden-mobile">
-              Land Demonstrations and Simulation</span>
+            <span>Precise and Robust Underwater Manipulation</span>
+            <span>with <span class="nowrap">Sim-to-Real</span> Controller</span>
           </p>
+          <p class="swirl-authors">
+            <span>
+              <span class="author-block">Juhyun Jung<sup>1</sup>,</span>
+              <span class="author-block">Hao Li<sup>1</sup>,</span>
+              <span class="author-block">Max Du<sup>1</sup>,</span>
+              <span class="author-block">Jaden Clark<sup>1</sup>,</span>
+            </span>
+            <span>
+              <span class="author-block">Keunjae Kwak<sup>2</sup>,</span>
+              <span class="author-block">Joshua Citron<sup>1</sup>,</span>
+              <span class="author-block">Shuran Song<sup>1</sup>,</span>
+              <span class="author-block">Mark Cutkosky<sup>1</sup></span>
+            </span>
+          </p>
+          <p class="swirl-affiliations">
+            <span class="author-block"><sup>1</sup>Stanford University,</span>
+            <span class="author-block"><sup>2</sup>University of Maryland</span>
+          </p>
+
+          <!-- Teaser figure (Fig. 1). The images are rendered from pic/rss-v26-fig1-teaser.pdf;
+               README.md has the commands to regenerate them after the figure changes. -->
+          <figure class="swirl-teaser">
+            <picture>
+              <source type="image/webp"
+                srcset="./static/images/teaser-960.webp 960w, ./static/images/teaser-1344.webp 1344w,
+                        ./static/images/teaser-2016.webp 2016w, ./static/images/teaser-2688.webp 2688w"
+                sizes="(min-width: 1408px) 1344px, (min-width: 1216px) 1152px, (min-width: 1024px) 960px, calc(100vw - 48px)">
+              <img src="./static/images/teaser-1344.jpg" width="1344" height="434" fetchpriority="high"
+                alt="An underwater robot aligns a red peg and inserts it into a fixture with 3 mm clearance. Insets show the robot's onboard camera view and its controller trained in simulation.">
+            </picture>
+          </figure>
         </div>
       </div>
     </section>

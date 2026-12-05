@@ -43,6 +43,10 @@ body {
 }
 
 .swirl-hero .hero-body {
+  padding-top: clamp(1.5rem, 4vh, 3rem);            /* Bulma's 3rem, less on short screens */
+  padding-top: clamp(1.5rem, 4svh, 3rem);
+  padding-bottom: clamp(1.5rem, 4vh, 3rem);
+  padding-bottom: clamp(1.5rem, 4svh, 3rem);
   padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
   padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
 }
@@ -63,20 +67,135 @@ body {
   z-index: 2;                       /* text above the overlay */
 }
 
-.swirl-title.title {
-  font-size: clamp(4.25rem, 19vw, 10rem);
-  line-height: 1.125;
+/* Title and subtitle sizes are in cqi (percent of this container's width),
+   so they fit whatever padding and container width Bulma gives each breakpoint.
+   On short screens an svh cap takes over, so the teaser figure still fits below them. */
+.swirl-hero .hero-body > .container {
+  container-type: inline-size;
 }
 
+/* "Swim-out-of-Sim" is 8.18em wide in Google Sans 600, so 11.8cqi keeps it on one line
+   at about 97% of the width. It is still allowed to wrap (at a hyphen, balanced) for readers
+   who widen letter spacing or force a wider font: nowrap would let the hero's overflow: hidden
+   cut it off. The svh cap shrinks it on short screens; the 4.25rem floor inside that cap
+   keeps it growing with browser zoom. */
+.swirl-title.title {
+  font-size: clamp(2rem, min(9.4vw, max(12vh, 4.25rem)), 10rem);   /* browsers without container units */
+  font-size: min(10rem, 11.8cqi, max(12svh, 4.25rem));
+  line-height: 1.125;
+  text-wrap: balance;
+}
+
+/* "Precise and Robust Underwater Manipulation" is 20.15em wide, so 4.8cqi keeps it
+   on one line from tablet width up. Phones get 1.4rem and a balanced wrap. */
 .swirl-subtitle.subtitle {
-  font-size: clamp(1.4rem, 5.14vw - 0.81rem, 3.3rem);   /* the reference's 3.3rem from ~1260px up */
+  font-size: clamp(1.4rem, min(5.14vw - 0.81rem, 4.4vh), 3.3rem);   /* browsers without container units */
+  font-size: clamp(1.4rem, min(4.8cqi, 4.4svh), 3.3rem);
   line-height: 1.25;
   text-wrap: balance;
+}
+
+/* From tablet width up the floor is 1.6rem, so on short screens the paper title
+   stays larger than the 1.5rem author names below it. */
+@media screen and (min-width: 769px) {
+  .swirl-subtitle.subtitle {
+    font-size: clamp(1.6rem, min(5.14vw - 0.81rem, 4.4vh), 3.3rem);   /* browsers without container units */
+    font-size: clamp(1.6rem, min(4.8cqi, 4.4svh), 3.3rem);
+  }
 }
 
 /* One block per phrase: Chrome does not balance lines that follow a <br>. */
 .swirl-subtitle > span {
   display: block;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Authors and affiliations, styled as on UMI-Underwater: italic at 85% opacity,
+   1.5rem / 1.2rem, and 1.25rem / 1rem on phones. Their tablet-and-up sizes, margins
+   and line counts are part of the 8.3rem in .swirl-teaser's max-width. */
+.swirl-authors,
+.swirl-affiliations {
+  font-style: italic;
+  opacity: 0.85;
+  text-wrap: balance;
+}
+
+.swirl-authors {
+  font-size: 1.25rem;
+}
+
+.swirl-affiliations {
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+
+@media screen and (min-width: 769px) {
+  .swirl-authors {
+    font-size: 1.5rem;
+  }
+
+  .swirl-affiliations {
+    font-size: 1.2rem;
+  }
+}
+
+/* Two lines of four names; on phones each line wraps and balances on its own. */
+.swirl-authors > span {
+  display: block;
+}
+
+.author-block {
+  display: inline-block;            /* never break inside a name */
+}
+
+.swirl-authors sup,
+.swirl-affiliations sup {
+  line-height: 0;                   /* superscripts don't push wrapped lines apart */
+}
+
+/* ---------- Teaser figure ---------- */
+
+/* Shown whole: its labels and insets would be cropped or hidden behind the title
+   as a background. On short screens it shrinks so the cover still fits one screen:
+   its width is the height left over times its aspect ratio, 3.097 (teaser-1344.jpg is
+   1344 x 434). The height left over is 100svh minus, for the tablet-and-up layout:
+   - the hero-body padding (copied from .swirl-hero .hero-body),
+   - the title, 1.125 x its font size (copied from .swirl-title),
+   - the subtitle, two lines of 1.25 x its font size (copied from .swirl-subtitle),
+   - 8.3rem for the rest of the text: title-to-subtitle 0.25rem (Bulma's 1.5rem - 1.25rem),
+     subtitle margin 1.5rem, two author lines 2 x 1.5 x 1.5rem, and the affiliation line's
+     0.25rem margin plus 1.5 x 1.2rem,
+   - the gap above the figure (copied from margin-top below).
+   Keep these in step with the rules they copy. Anything added above the figure, such as the
+   navbar (3.25rem) or a row of link buttons, must be subtracted too. Phones are limited by
+   width, so their longer text doesn't matter. The 40rem floor keeps the figure large where the
+   cover can't fit one screen anyway: landscape phones and high browser zoom. */
+.swirl-teaser {
+  margin: clamp(1.25rem, 3vh, 2.5rem) auto 0;
+  margin-top: clamp(1.25rem, 3svh, 2.5rem);
+  max-width: max(min(100%, 40rem), calc(3.097 * (100vh    /* browsers without container units */
+        - 2 * clamp(1.5rem, 4vh, 3rem)
+        - 1.125 * clamp(2rem, min(9.4vw, max(12vh, 4.25rem)), 10rem)
+        - 2.5 * clamp(1.6rem, min(5.14vw - 0.81rem, 4.4vh), 3.3rem)
+        - 8.3rem
+        - clamp(1.25rem, 3vh, 2.5rem))));
+  max-width: max(min(100%, 40rem), calc(3.097 * (100svh
+        - 2 * clamp(1.5rem, 4svh, 3rem)                          /* hero-body padding */
+        - 1.125 * min(10rem, 11.8cqi, max(12svh, 4.25rem))       /* title */
+        - 2.5 * clamp(1.6rem, min(4.8cqi, 4.4svh), 3.3rem)       /* subtitle */
+        - 8.3rem                                                 /* authors, affiliations, gaps */
+        - clamp(1.25rem, 3svh, 2.5rem))));                       /* gap above the figure */
+}
+
+.swirl-teaser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 1.25rem 3rem -1rem rgba(0, 0, 0, 0.6);
 }
 
 /* ---------- Placeholder water background ---------- */
