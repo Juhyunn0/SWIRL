@@ -4,14 +4,6 @@
    ========================================================================== */
 
 :root {
-  /* Placeholder water. These are pre-overlay values: the 40% black .overlay
-     darkens them to the same deep teal as the UMI-Underwater teaser. */
-  --water-glow: #39dcd6;
-  --water-shallow: #10b3b8;
-  --water-mid: #08848f;
-  --water-deep: #04404f;
-  --light: 205, 255, 250;           /* RGB triplet for eddies and light rays */
-
   --title-font: 'Google Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --body-font: 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
@@ -31,10 +23,11 @@ body {
 
 /* ---------- Hero ---------- */
 
+/* The background is the cover video's average color, shown until its poster loads. */
 .hero.is-link.swirl-hero {
   position: relative;
   overflow: hidden;
-  background-color: var(--water-deep);
+  background-color: #7ab0cc;
 }
 
 .hero.is-fullheight.swirl-hero {
@@ -43,6 +36,7 @@ body {
 }
 
 .swirl-hero .hero-body {
+  position: relative;               /* holds the video's pause button */
   padding-top: clamp(1.5rem, 4vh, 3rem);            /* Bulma's 3rem, less on short screens */
   padding-top: clamp(1.5rem, 4svh, 3rem);
   padding-bottom: clamp(1.5rem, 4vh, 3rem);
@@ -51,13 +45,17 @@ body {
   padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
 }
 
+/* UMI-Underwater darkens its whole video by 40%. This clip is bright and pastel, so here the
+   darkening is strongest behind the text (42%) and fades to 12% at the edges, where the colors
+   show through; soft text shadows (below) keep the white text readable. */
 .overlay {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
-  background-color: rgba(0, 0, 0, 0.4);
+  background: radial-gradient(ellipse 65% 60% at 50% 50%,
+      rgba(0, 20, 28, 0.42) 0%, rgba(0, 20, 28, 0.28) 50%, rgba(0, 20, 28, 0.12) 100%);
   z-index: 1;
 }
 
@@ -67,9 +65,17 @@ body {
   z-index: 2;                       /* text above the overlay */
 }
 
+.swirl-title,
+.swirl-subtitle,
+.swirl-authors,
+.swirl-affiliations {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 0 0.9em rgba(0, 0, 0, 0.35);
+}
+
 /* Title and subtitle sizes are in cqi (percent of this container's width),
    so they fit whatever padding and container width Bulma gives each breakpoint.
-   On short screens an svh cap takes over, so the teaser figure still fits below them. */
+   On short screens an svh cap takes over, so the title, authors and links still
+   fit the first screen. */
 .swirl-hero .hero-body > .container {
   container-type: inline-size;
 }
@@ -80,8 +86,8 @@ body {
    cut it off. The svh cap shrinks it on short screens; the 4.25rem floor inside that cap
    keeps it growing with browser zoom. */
 .swirl-title.title {
-  font-size: clamp(2rem, min(9.4vw, max(12vh, 4.25rem)), 10rem);   /* browsers without container units */
-  font-size: min(10rem, 11.8cqi, max(12svh, 4.25rem));
+  font-size: clamp(2rem, min(9.4vw, max(18vh, 4.25rem)), 10rem);   /* browsers without container units */
+  font-size: min(10rem, 11.8cqi, max(18svh, 4.25rem));
   line-height: 1.125;
   text-wrap: balance;
 }
@@ -89,8 +95,8 @@ body {
 /* "Precise and Robust Underwater Manipulation" is 20.15em wide, so 4.8cqi keeps it
    on one line from tablet width up. Phones get 1.4rem and a balanced wrap. */
 .swirl-subtitle.subtitle {
-  font-size: clamp(1.4rem, min(5.14vw - 0.81rem, 4.4vh), 3.3rem);   /* browsers without container units */
-  font-size: clamp(1.4rem, min(4.8cqi, 4.4svh), 3.3rem);
+  font-size: clamp(1.4rem, min(5.14vw - 0.81rem, 6vh), 3.3rem);   /* browsers without container units */
+  font-size: clamp(1.4rem, min(4.8cqi, 6svh), 3.3rem);
   line-height: 1.25;
   text-wrap: balance;
 }
@@ -99,8 +105,8 @@ body {
    stays larger than the 1.5rem author names below it. */
 @media screen and (min-width: 769px) {
   .swirl-subtitle.subtitle {
-    font-size: clamp(1.6rem, min(5.14vw - 0.81rem, 4.4vh), 3.3rem);   /* browsers without container units */
-    font-size: clamp(1.6rem, min(4.8cqi, 4.4svh), 3.3rem);
+    font-size: clamp(1.6rem, min(5.14vw - 0.81rem, 6vh), 3.3rem);   /* browsers without container units */
+    font-size: clamp(1.6rem, min(4.8cqi, 6svh), 3.3rem);
   }
 }
 
@@ -113,13 +119,13 @@ body {
   white-space: nowrap;
 }
 
-/* Authors and affiliations, styled as on UMI-Underwater: italic at 85% opacity,
-   1.5rem / 1.2rem, and 1.25rem / 1rem on phones. Their tablet-and-up sizes, margins
-   and line counts are part of the 8.3rem in .swirl-teaser's max-width. */
+/* Authors and affiliations, styled as on UMI-Underwater: italic, 1.5rem / 1.2rem, and
+   1.25rem / 1rem on phones. They are at 95% opacity rather than UMI-Underwater's 85%,
+   which is too faint on this bright video. */
 .swirl-authors,
 .swirl-affiliations {
   font-style: italic;
-  opacity: 0.85;
+  opacity: 0.95;
   text-wrap: balance;
 }
 
@@ -156,139 +162,240 @@ body {
   line-height: 0;                   /* superscripts don't push wrapped lines apart */
 }
 
-/* ---------- Teaser figure ---------- */
+/* ---------- Cover video ---------- */
 
-/* Shown whole: its labels and insets would be cropped or hidden behind the title
-   as a background. On short screens it shrinks so the cover still fits one screen:
-   its width is the height left over times its aspect ratio, 3.097 (teaser-1344.jpg is
-   1344 x 434). The height left over is 100svh minus, for the tablet-and-up layout:
-   - the hero-body padding (copied from .swirl-hero .hero-body),
-   - the title, 1.125 x its font size (copied from .swirl-title),
-   - the subtitle, two lines of 1.25 x its font size (copied from .swirl-subtitle),
-   - 8.3rem for the rest of the text: title-to-subtitle 0.25rem (Bulma's 1.5rem - 1.25rem),
-     subtitle margin 1.5rem, two author lines 2 x 1.5 x 1.5rem, and the affiliation line's
-     0.25rem margin plus 1.5 x 1.2rem,
-   - the gap above the figure (copied from margin-top below).
-   Keep these in step with the rules they copy. Anything added above the figure, such as the
-   navbar (3.25rem) or a row of link buttons, must be subtracted too. Phones are limited by
-   width, so their longer text doesn't matter. The 40rem floor keeps the figure large where the
-   cover can't fit one screen anyway: landscape phones and high browser zoom. */
-.swirl-teaser {
-  margin: clamp(1.25rem, 3vh, 2.5rem) auto 0;
-  margin-top: clamp(1.25rem, 3svh, 2.5rem);
-  max-width: max(min(100%, 40rem), calc(3.097 * (100vh    /* browsers without container units */
-        - 2 * clamp(1.5rem, 4vh, 3rem)
-        - 1.125 * clamp(2rem, min(9.4vw, max(12vh, 4.25rem)), 10rem)
-        - 2.5 * clamp(1.6rem, min(5.14vw - 0.81rem, 4.4vh), 3.3rem)
-        - 8.3rem
-        - clamp(1.25rem, 3vh, 2.5rem))));
-  max-width: max(min(100%, 40rem), calc(3.097 * (100svh
-        - 2 * clamp(1.5rem, 4svh, 3rem)                          /* hero-body padding */
-        - 1.125 * min(10rem, 11.8cqi, max(12svh, 4.25rem))       /* title */
-        - 2.5 * clamp(1.6rem, min(4.8cqi, 4.4svh), 3.3rem)       /* subtitle */
-        - 8.3rem                                                 /* authors, affiliations, gaps */
-        - clamp(1.25rem, 3svh, 2.5rem))));                       /* gap above the figure */
-}
-
-.swirl-teaser img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 0.75rem;
-  box-shadow: 0 1.25rem 3rem -1rem rgba(0, 0, 0, 0.6);
-}
-
-/* ---------- Placeholder water background ---------- */
-
-.hero-water {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 0;
-  overflow: hidden;
-  background:
-    radial-gradient(140% 85% at 50% -20%, var(--water-glow) 0%, rgba(57, 220, 214, 0) 60%),
-    linear-gradient(180deg, var(--water-shallow) 0%, var(--water-mid) 55%, var(--water-deep) 100%);
-}
-
-/* Eddies: comet-shaped arcs of light on concentric rings. Inner rings turn
-   faster than outer ones, so together they read as a slow vortex. */
-.hero-water .eddy {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: var(--size);
-  height: var(--size);
-  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
-  border-radius: 50%;
-  background: conic-gradient(from var(--phase),
-      rgba(var(--light), 0) 0deg,
-      rgba(var(--light), var(--alpha)) 120deg,
-      rgba(var(--light), 0) 124deg);
-  -webkit-mask-image: radial-gradient(closest-side, transparent calc(100% - var(--band)), #000 calc(100% - var(--band) * 0.55), transparent 100%);
-  mask-image: radial-gradient(closest-side, transparent calc(100% - var(--band)), #000 calc(100% - var(--band) * 0.55), transparent 100%);
-  animation: eddy-spin var(--speed) linear infinite;
-  will-change: transform;
-}
-
-.hero-water .eddy-1 { --size: min(48vmax, 900px);  --band: 12%; --speed: 40s;  --phase: 0deg;   --alpha: 0.30; }
-.hero-water .eddy-2 { --size: min(74vmax, 1400px); --band: 8%;  --speed: 58s;  --phase: 100deg; --alpha: 0.24; }
-.hero-water .eddy-3 { --size: min(102vmax, 1950px); --band: 6%; --speed: 78s;  --phase: 200deg; --alpha: 0.18; }
-.hero-water .eddy-4 { --size: min(132vmax, 2500px); --band: 5%; --speed: 100s; --phase: 290deg; --alpha: 0.13; }
-
-/* The outer ring only reaches the viewport on very large screens and near-square
-   windows; elsewhere it would be the biggest GPU layer while drawing nothing. */
-.hero-water .eddy-4 { display: none; }
-@media (min-width: 2000px), (min-height: 2000px), (min-aspect-ratio: 100/132) and (max-aspect-ratio: 132/100) {
-  .hero-water .eddy-4 { display: block; }
-}
-
-/* Sunlight falling through the surface. */
-.hero-water .rays {
-  position: absolute;
-  top: -10%;
-  left: -25%;
-  right: -25%;
-  height: 80%;
-  background:
-    repeating-linear-gradient(98deg, rgba(var(--light), 0) 0 5%, rgba(var(--light), 0.9) 6%, rgba(var(--light), 0) 8% 13%),
-    repeating-linear-gradient(82deg, rgba(var(--light), 0) 0 8%, rgba(var(--light), 0.6) 9%, rgba(var(--light), 0) 11% 19%);
-  opacity: 0.1;
-  filter: blur(10px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 5%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 5%, transparent 100%);
-  transform-origin: 50% 0;
-  animation: rays-sway 18s ease-in-out infinite alternate;
-}
-
-@keyframes eddy-spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes rays-sway {
-  from { transform: skewX(-7deg); }
-  to { transform: skewX(7deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-water .eddy,
-  .hero-water .rays {
-    animation: none;
-    will-change: auto;              /* a still picture needs no GPU layers */
-  }
-}
-
-/* Once a teaser video is added it covers the placeholder; the overlay stays on top. */
 .swirl-hero .hero-video {
-  z-index: 0;
+  z-index: 0;                       /* under the overlay */
 }
 
 .swirl-hero .hero-video video {
   width: 100%;
   height: 100%;
   object-fit: cover;                /* Bulma's video{max-width:100%} would otherwise letterbox the clip */
+}
+
+/* When iOS blocks autoplay (Low Power Mode) it draws a large play button on the video;
+   the pause / play button below does that job. */
+.swirl-hero .hero-video video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+/* Pause / play button in the bottom-right corner of the cover, above the section tabs. */
+.swirl-video-toggle {
+  position: absolute;
+  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background-color: rgba(0, 20, 28, 0.45);
+  color: #fff;
+  cursor: pointer;
+}
+
+.swirl-video-toggle[hidden] {
+  display: none;
+}
+
+.swirl-video-toggle:hover {
+  background-color: rgba(0, 20, 28, 0.65);
+}
+
+.swirl-video-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.swirl-video-toggle svg {
+  display: block;
+}
+
+.swirl-video-toggle .swirl-icon-play,
+.swirl-video-toggle.is-paused .swirl-icon-pause {
+  display: none;
+}
+
+.swirl-video-toggle.is-paused .swirl-icon-play {
+  display: block;
+}
+
+/* ---------- Links bar, link buttons and section tabs ---------- */
+
+/* On UMI-Underwater both bars are the hero's link blue (#3273dc) under the 40% black overlay,
+   which shows above and below its video on screens narrower than about 1400px. Here they are
+   that color, #1e4584, on every screen. */
+.hero.swirl-hero .swirl-bar,
+.hero.swirl-hero .swirl-tabs {
+  background-color: #1e4584;
+}
+
+/* The links bar is Bulma's 3.25rem navbar. */
+.swirl-bar .icon {
+  margin-right: 0.3125rem;          /* UMI-Underwater's 5px */
+}
+
+/* Below 1024px the links are buttons in one row; narrow phones wrap it. */
+.swirl-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.swirl-links .link-block {
+  display: flex;                    /* no line-box slack around the buttons */
+}
+
+/* Phones: smaller text, so all four buttons fit in one row from 360px wide, and two rows of two
+   on narrower phones rather than three and one. They stay UMI-Underwater's 40px tall. */
+@media screen and (max-width: 768px) {
+  .swirl-links {
+    column-gap: 0.25rem;
+  }
+
+  .swirl-links .button.is-rounded {
+    font-size: 0.875rem;
+    height: 2.5rem;
+    padding-left: 0.625em;
+    padding-right: 0.5em;
+  }
+
+  .swirl-links .button .icon:first-child:not(:last-child) {
+    margin-left: calc(-0.25em - 1px);   /* Bulma's -0.5em would put the icon against the rounded end */
+  }
+}
+
+/* The arXiv logo is taller than it is wide (it is drawn UMI-Underwater's size in the bar);
+   on the buttons it stays inside its square icon box, clear of the rounded ends. */
+.swirl-links .icon img {
+  max-height: 100%;
+}
+
+@media screen and (max-width: 359px) {
+  .swirl-links {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+  }
+}
+
+/* Links without an address yet look the same but don't react to the pointer. */
+.swirl-hero a.navbar-item:not([href]),
+.swirl-links a.button:not([href]) {
+  cursor: default;
+}
+
+.hero.swirl-hero a.navbar-item:not([href]):hover {
+  background-color: transparent;
+}
+
+.swirl-links a.button.is-dark:not([href]):hover {
+  background-color: #363636;
+}
+
+/* Section tabs: UMI-Underwater's 1.25rem from 1600px wide, scaling down to 0.9375rem at 1024px,
+   with 0.7em instead of 1em at each side, so all five fit in one row from 1024px (also next to
+   a 17px Windows scrollbar). The rem part of the size lets the labels grow with browser zoom.
+   They wrap to two rows instead of scrolling sideways out of view: on tablets, and on wider
+   screens when a reader enlarges letter or word spacing. */
+.hero.swirl-hero .swirl-tabs {
+  font-size: clamp(0.9375rem, 0.382rem + 0.868vw, 1.25rem);
+}
+
+.swirl-tabs a {
+  padding-left: 0.7em;
+  padding-right: 0.7em;
+}
+
+.swirl-tabs ul {
+  flex-wrap: wrap;
+  flex-shrink: 1;                   /* Bulma's 0 keeps the list one line wide */
+  min-width: 0;
+}
+
+/* Bulma draws a light line under a hovered boxed tab; with two rows it would show between them. */
+.hero.swirl-hero .swirl-tabs a:hover {
+  border-bottom-color: transparent;
+}
+
+/* On tablets, three tabs in the first row and two in the second, never four and one. */
+@media screen and (max-width: 1023px) {
+  .swirl-tabs li {
+    flex-basis: 30%;
+  }
+}
+
+/* Keyboard focus stays visible on the blue bars and the dark buttons. Bulma gives a focused
+   bar link a near-white box, which would hide its white label and the focus ring. */
+.hero.swirl-hero .swirl-bar a.navbar-item:focus:not(:hover),
+.hero.swirl-hero .swirl-bar a.navbar-item:focus-within:not(:hover) {
+  background-color: transparent;
+}
+
+.swirl-bar .navbar-item:focus-visible,
+.swirl-tabs a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+.swirl-links a.button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- Sections ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;        /* the section tabs glide to their section */
+  }
+}
+
+.swirl-section {
+  padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+
+/* Fig. 1, as wide as the container, with the paper's caption below it. */
+.swirl-teaser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.swirl-teaser figcaption {
+  max-width: 46rem;
+  margin: 1rem auto 0;
+  color: #4a4a4a;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Section titles are Bulma's title is-1 (3rem), as on UMI-Underwater; 2rem on phones. */
+.swirl-section .title {
+  text-wrap: balance;
+}
+
+@media screen and (max-width: 768px) {
+  .swirl-section .title.is-1 {
+    font-size: 2rem;
+  }
+}
+
+.swirl-prose {
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1.125rem;
+  line-height: 1.7;
 }
 
 /* ---------- Footer ---------- */

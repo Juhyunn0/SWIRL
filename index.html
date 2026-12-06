@@ -13,7 +13,9 @@
   <meta property="og:description"
     content="Precise and Robust Underwater Manipulation with Sim-to-Real Controller">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#167777">
+  <!-- Browser toolbar color: the links bar from 1024px, the top edge of the cover video below that. -->
+  <meta name="theme-color" content="#1e4584" media="(min-width: 1024px)">
+  <meta name="theme-color" content="#72a7bc">
 
   <link rel="icon" type="image/svg+xml" href="./static/images/favicon.svg">
 
@@ -28,50 +30,50 @@
 <body>
   <main>
     <section class="hero is-link is-fullheight swirl-hero">
-      <!-- Placeholder water background. The teaser video covers it on tablets and desktops;
-           phones (768px and narrower) keep it, because Bulma hides .hero-video there. -->
-      <div class="hero-water" aria-hidden="true">
-        <span class="eddy eddy-1"></span>
-        <span class="eddy eddy-2"></span>
-        <span class="eddy eddy-3"></span>
-        <span class="eddy eddy-4"></span>
-        <span class="rays"></span>
-      </div>
-
-      <!-- Teaser video: save the clip as static/videos/teaser.mp4, then delete the two comment lines around the block below.
-           For a portrait clip on phones (as UMI-Underwater does), change the div to class="hero-video is-block-mobile"
-           and add <source src="./static/videos/teaser-mobile.mp4" type="video/mp4" media="(max-width: 768px)">. -->
-      <!--
-      <div class="hero-video">
-        <video playsinline autoplay muted loop>
-          <source src="./static/videos/teaser.mp4" type="video/mp4" media="(min-width: 769px)">
+      <!-- Cover video, as on UMI-Underwater. Phones (768px and narrower) get a portrait crop of the same clip,
+           so they download less. For visitors who ask for reduced motion neither source matches, so nothing
+           downloads unless they press play. The script after this section picks the matching poster and runs
+           the pause button. README.md has the commands that make the clips and the posters. -->
+      <div class="hero-video is-block-mobile" aria-hidden="true">
+        <video playsinline autoplay muted loop disablepictureinpicture disableremoteplayback>
+          <source src="./static/videos/teaser.mp4" type="video/mp4"
+            media="(min-width: 769px) and (prefers-reduced-motion: no-preference)">
+          <source src="./static/videos/teaser-mobile.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
         </video>
       </div>
-      -->
 
       <div class="overlay"></div>
 
-      <!-- Paper / arXiv / Video / Code links: fill in the hrefs, then delete the two comment lines around the block below.
-           As on UMI-Underwater, this bar only shows at 1024px and wider (Bulma hides .navbar-menu below that).
-           For phones and portrait tablets, add a row of .link-block buttons under the title with class is-hidden-desktop.
-           The cover is sized to fit one screen, so also subtract the bar's height (3.25rem), and the button row's,
-           in .swirl-teaser's max-width in static/css/index.css; otherwise the figure ends below the fold. -->
-      <!--
+      <!-- Paper / arXiv / Video / Code bar, as on UMI-Underwater. It shows at 1024px and wider; phones and
+           tablets get the same links as buttons under the authors (.swirl-links below).
+           The links are placeholders until they have an address: for each one, add href="..." to its <a> here
+           and to its button below, and delete title="Coming soon" from both. -->
       <div class="hero-head is-hidden-touch">
-        <header class="navbar">
+        <nav class="navbar swirl-bar" aria-label="Paper, video and code">
           <div class="container is-size-5">
             <div class="navbar-menu">
               <div class="navbar-end">
-                <a class="navbar-item pl-4 pr-4" href="#">Paper</a>
-                <a class="navbar-item pl-4 pr-4" href="#">arXiv</a>
-                <a class="navbar-item pl-4 pr-4" href="#">Video</a>
-                <a class="navbar-item pl-4 pr-4" href="#">Code</a>
+                <a class="navbar-item pl-4 pr-4" title="Coming soon">
+                  <span class="icon"><img src="./static/images/pdf.svg" alt="" width="24" height="24"></span>
+                  <span>Paper</span>
+                </a>
+                <a class="navbar-item pl-4 pr-4" title="Coming soon">
+                  <span class="icon"><img src="./static/images/arxiv.svg" alt="" width="20" height="27"></span>
+                  <span>arXiv</span>
+                </a>
+                <a class="navbar-item pl-4 pr-4" title="Coming soon">
+                  <span class="icon"><img src="./static/images/youtube.svg" alt="" width="24" height="24"></span>
+                  <span>Video</span>
+                </a>
+                <a class="navbar-item pl-4 pr-4" title="Coming soon">
+                  <span class="icon"><img src="./static/images/github.svg" alt="" width="24" height="24"></span>
+                  <span>Code</span>
+                </a>
               </div>
             </div>
           </div>
-        </header>
+        </nav>
       </div>
-      -->
 
       <div class="hero-body">
         <div class="container has-text-centered">
@@ -99,18 +101,215 @@
             <span class="author-block"><sup>2</sup>University of Maryland</span>
           </p>
 
-          <!-- Teaser figure (Fig. 1). The images are rendered from pic/rss-v26-fig1-teaser.pdf;
-               README.md has the commands to regenerate them after the figure changes. -->
-          <figure class="swirl-teaser">
-            <picture>
-              <source type="image/webp"
-                srcset="./static/images/teaser-960.webp 960w, ./static/images/teaser-1344.webp 1344w,
-                        ./static/images/teaser-2016.webp 2016w, ./static/images/teaser-2688.webp 2688w"
-                sizes="(min-width: 1408px) 1344px, (min-width: 1216px) 1152px, (min-width: 1024px) 960px, calc(100vw - 48px)">
-              <img src="./static/images/teaser-1344.jpg" width="1344" height="434" fetchpriority="high"
-                alt="An underwater robot aligns a red peg and inserts it into a fixture with 3 mm clearance. Insets show the robot's onboard camera view and its controller trained in simulation.">
-            </picture>
-          </figure>
+          <!-- The same four links as the bar above, as buttons below 1024px (as on UMI-Underwater's phone layout). -->
+          <nav class="publication-links swirl-links is-hidden-desktop" aria-label="Paper, video and code">
+            <span class="link-block">
+              <a class="external-link button is-normal is-rounded is-dark" title="Coming soon">
+                <span class="icon"><img src="./static/images/pdf.svg" alt="" width="24" height="24"></span>
+                <span>Paper</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a class="external-link button is-normal is-rounded is-dark" title="Coming soon">
+                <span class="icon"><img src="./static/images/arxiv.svg" alt="" width="20" height="27"></span>
+                <span>arXiv</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a class="external-link button is-normal is-rounded is-dark" title="Coming soon">
+                <span class="icon"><img src="./static/images/youtube.svg" alt="" width="24" height="24"></span>
+                <span>Video</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a class="external-link button is-normal is-rounded is-dark" title="Coming soon">
+                <span class="icon"><img src="./static/images/github.svg" alt="" width="24" height="24"></span>
+                <span>Code</span>
+              </a>
+            </span>
+          </nav>
+        </div>
+
+        <!-- Pause / play for the cover video. The script after this section shows it. -->
+        <button class="swirl-video-toggle" type="button" aria-label="Pause the cover video" hidden>
+          <svg class="swirl-icon-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M4 2.5h2.75v11H4zM9.25 2.5H12v11H9.25z" />
+          </svg>
+          <svg class="swirl-icon-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M5 2.25v11.5L13.75 8z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Section tabs, as on UMI-Underwater: tablets and desktops (hidden at 768px and narrower).
+           Each tab links to the section below with the same id. -->
+      <div class="hero-foot is-hidden-mobile">
+        <nav class="tabs is-boxed is-fullwidth swirl-tabs" aria-label="Sections">
+          <ul>
+            <li><a href="#policy">Policy from Land Demonstrations</a></li>
+            <li><a href="#controller">Sim-to-Real Controller</a></li>
+            <li><a href="#simulation">CFD-Informed Simulation</a></li>
+            <li><a href="#results">Where Precision Comes From</a></li>
+            <li><a href="#paper">System &amp; Paper</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <script>
+      // Cover video: use the poster made from the clip for this screen size (the same test as the first
+      // <source>), and run the pause / play button. For visitors who ask for reduced motion no <source>
+      // matched, so the clip is loaded here, only once they press play.
+      (function () {
+        var video = document.querySelector('.swirl-hero .hero-video video');
+        var button = document.querySelector('.swirl-video-toggle');
+        if (!video || !button) return;
+
+        var desktop = window.matchMedia('(min-width: 769px)').matches;
+        video.poster = desktop ? './static/images/cover-poster.webp' : './static/images/cover-poster-mobile.webp';
+
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var noSource = reduceMotion.matches;
+        var pausedByVisitor = false;
+
+        function showState() {
+          button.classList.toggle('is-paused', video.paused);
+          button.setAttribute('aria-label', video.paused ? 'Play the cover video' : 'Pause the cover video');
+        }
+
+        function play() {
+          if (noSource) {
+            noSource = false;
+            video.src = desktop ? './static/videos/teaser.mp4' : './static/videos/teaser-mobile.mp4';
+          }
+          var started = video.play();
+          if (started && started.catch) started.catch(showState);   // e.g. iOS Low Power Mode blocks autoplay
+        }
+
+        video.addEventListener('play', showState);
+        video.addEventListener('pause', showState);
+
+        button.addEventListener('click', function () {
+          if (video.paused) {
+            pausedByVisitor = false;
+            play();
+          } else {
+            pausedByVisitor = true;
+            video.pause();
+          }
+        });
+
+        if (reduceMotion.addEventListener) {
+          reduceMotion.addEventListener('change', function () {
+            if (reduceMotion.matches) video.pause();
+            else if (!pausedByVisitor) play();
+          });
+        }
+
+        if (!reduceMotion.matches) play();
+        showState();
+        button.hidden = false;
+      })();
+    </script>
+
+    <!-- Fig. 1 of the paper, with its caption. The images are rendered from pic/rss-v26-fig1-teaser.pdf;
+         README.md has the commands to regenerate them after the figure changes. -->
+    <section class="section swirl-section" id="overview">
+      <div class="container">
+        <figure class="swirl-teaser">
+          <picture>
+            <source type="image/webp"
+              srcset="./static/images/teaser-960.webp 960w, ./static/images/teaser-1344.webp 1344w,
+                      ./static/images/teaser-2016.webp 2016w, ./static/images/teaser-2688.webp 2688w"
+              sizes="(min-width: 1408px) 1344px, (min-width: 1216px) 1152px, (min-width: 1024px) 960px, calc(100vw - 48px)">
+            <img src="./static/images/teaser-1344.jpg" width="1344" height="434" loading="lazy" decoding="async"
+              alt="An underwater robot aligns a red peg and inserts it into a fixture with 3 mm clearance. Insets show the robot's onboard camera view and its controller trained in simulation.">
+          </picture>
+          <figcaption>
+            Precise insertion with a free-floating ROV. The gripper is fixed to the body, so the whole vehicle must
+            steer the peg into a socket with 3&nbsp;mm clearance. Insets: an onboard camera view of the peg at the
+            socket, and a schematic of the task: the peg must be aligned with the socket axis to enter. The tracking
+            controller is trained in simulation with a CFD-fitted drag model.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Sections, in the order of the tabs. Each summary is condensed from the paper;
+         add the section's videos and figures under it. -->
+    <section class="section swirl-section" id="policy">
+      <div class="container is-max-desktop">
+        <h2 class="title is-1 has-text-centered">Policy from Land Demonstrations</h2>
+        <div class="content swirl-prose">
+          <p>
+            A diffusion policy for each task (so far, peg-in-hole insertion and grasping) is trained only on
+            demonstrations that a person collects on land with a handheld gripper, so it needs no in-water robot
+            data or teleoperation. Its only visual input is depth estimated from a stereo pair, which transfers from
+            land to water better than color images do, as UMI-Underwater found. The policy predicts where the
+            gripper should go and leaves how the vehicle gets there to the controller.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section swirl-section" id="controller">
+      <div class="container is-max-desktop">
+        <h2 class="title is-1 has-text-centered"><span class="nowrap">Sim-to-Real</span> Controller</h2>
+        <div class="content swirl-prose">
+          <p>
+            A low-level controller trained with reinforcement learning (RL) in simulation moves the whole vehicle so
+            that the gripper follows the policy's trajectories, commanding all eight thrusters directly at
+            20&nbsp;Hz. During training, simulated sensor readings with randomized delays and noise pass through the real
+            vehicle's state estimator, so the controller learns to act on delayed, noisy estimates. It then controls
+            the real ROV without fine-tuning.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section swirl-section" id="simulation">
+      <div class="container is-max-desktop">
+        <h2 class="title is-1 has-text-centered">CFD-Informed Simulation</h2>
+        <div class="content swirl-prose">
+          <p>
+            Our BlueROV2 Heavy carries a stereo camera and a gripper that change its shape, so its drag in the
+            simulator comes from computational fluid dynamics (CFD) simulations of the full vehicle instead of a
+            generic drag model. A neural surrogate fitted to the CFD results gives the drag force and torque from the
+            vehicle's motion relative to the water at every physics step.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section swirl-section" id="results">
+      <div class="container is-max-desktop">
+        <h2 class="title is-1 has-text-centered">Where Precision Comes From</h2>
+        <div class="content swirl-prose">
+          <p>
+            With the policy fixed, we compare RL, MPC and PID controllers at 10&nbsp;mm and 3&nbsp;mm clearance,
+            under flow, and with a changed peg mass. In preliminary peg-in-hole trials at 3&nbsp;mm clearance, the
+            RL controller completes nearly every insertion in still water and remains the most successful under flow
+            and with a changed peg mass. MPC comes close only in still water, and PID fails, as do RL controllers
+            trained with generic drag models. At 10&nbsp;mm, MPC succeeds as often as the RL controller (9 of 10
+            each); the two separate only as the clearance tightens and conditions change. These preliminary results
+            suggest that precise manipulation under changing conditions favors an RL controller trained with a drag
+            model of the vehicle.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section swirl-section" id="paper">
+      <div class="container is-max-desktop">
+        <h2 class="title is-1 has-text-centered">System &amp; Paper</h2>
+        <div class="content swirl-prose">
+          <p>
+            All experiments use a BlueROV2 Heavy with a stereo camera and a gripper fixed to its body, in an indoor
+            tank measuring 4.8&nbsp;m&nbsp;&times;&nbsp;2.4&nbsp;m with water 1&nbsp;m deep. The policy, the stereo
+            depth estimator (FoundationStereo), the state estimator and the controller run on a topside computer.
+          </p>
+          <!-- Replace this line with the BibTeX once the paper is on arXiv. -->
+          <p>The paper and its BibTeX are coming soon.</p>
         </div>
       </div>
     </section>
