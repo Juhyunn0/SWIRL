@@ -502,7 +502,7 @@ body {
   white-space: nowrap;
 }
 
-.swirl-results .table thead th:first-child:not([align]),
+.swirl-results .table thead tr:first-child > th:first-child:not([align]),
 .swirl-results .table tbody th:not([align]) {
   text-align: left;
 }
@@ -527,7 +527,7 @@ body {
 }
 
 /* Phones: smaller text, tighter cells and conditions over two or three lines, so the table fits
-   phones down to 320px wide; anything narrower scrolls it sideways. */
+   every phone without scrolling sideways (Bulma keeps the page at least 300px wide). */
 @media screen and (max-width: 768px) {
   .swirl-results .table {
     font-size: 0.875rem;
@@ -575,6 +575,12 @@ body {
 
   .swirl-results .table tbody th.swirl-sub {
     padding-left: 1em;
+  }
+}
+
+@media screen and (max-width: 315px) {
+  .swirl-results .table {
+    font-size: 0.75rem;
   }
 }
 
