@@ -96,7 +96,7 @@
               <span class="author-block">Keunjae Kwak<sup>2</sup>,</span>
               <span class="author-block"><a href="https://citroncode.github.io/">Joshua Citron</a><sup>1</sup>,</span>
               <span class="author-block"><a href="https://shurans.github.io/">Shuran Song</a><sup>1</sup>,</span>
-              <span class="author-block"><a href="https://profiles.stanford.edu/mark-cutkosky">Mark Cutkosky</a><sup>1</sup></span>
+              <span class="author-block"><a href="https://bdml.stanford.edu/pmwiki/pmwiki.php/Profiles/MarkCutkosky">Mark Cutkosky</a><sup>1</sup></span>
             </span>
           </p>
           <p class="swirl-affiliations">
@@ -351,6 +351,32 @@
             gripper should go and leaves how the vehicle gets there to the controller.
           </p>
         </div>
+        <figure class="swirl-figure">
+          <picture>
+            <source type="image/webp"
+              srcset="./static/images/fig-policy-960.webp 960w, ./static/images/fig-policy-1440.webp 1440w,
+                      ./static/images/fig-policy-1920.webp 1920w"
+              sizes="(min-width: 1024px) 960px, calc(100vw - 48px)">
+            <img src="./static/images/fig-policy-1440.jpg" width="1440" height="431" loading="lazy" decoding="async"
+              alt="Training and deployment. (a) The diffusion policy is trained on land, on demonstrations recorded with a
+              handheld gripper. (b) The RL controller is trained in simulation. (c) Both are deployed underwater
+              without fine-tuning: from the stereo camera&#39;s FoundationStereo depth and proprioception, the policy
+              predicts an end-effector trajectory at 2 Hz, and the RL controller tracks it at 20 Hz from the estimated
+              state by commanding the 8 thrusters.">
+          </picture>
+        </figure>
+        <figure class="swirl-figure">
+          <picture>
+            <source type="image/webp"
+              srcset="./static/images/fig-tasks-960.webp 960w, ./static/images/fig-tasks-1440.webp 1440w,
+                      ./static/images/fig-tasks-1920.webp 1920w"
+              sizes="(min-width: 1024px) 960px, calc(100vw - 48px)">
+            <img src="./static/images/fig-tasks-1440.jpg" width="1440" height="445" loading="lazy" decoding="async"
+              alt="The four tasks, each demonstrated on land with the handheld gripper (top) and set up underwater
+              (bottom): (a) grasping, with a flow thruster beside the object underwater; (b) cable hooking; (c)
+              peg-in-hole insertion with 3 mm clearance; (d) valve turning.">
+          </picture>
+        </figure>
       </div>
     </section>
 
@@ -380,6 +406,22 @@
             vehicle's motion relative to the water at every physics step.
           </p>
         </div>
+        <figure class="swirl-figure">
+          <picture>
+            <source type="image/webp"
+              srcset="./static/images/fig-control-960.webp 960w, ./static/images/fig-control-1440.webp 1440w,
+                      ./static/images/fig-control-1920.webp 1920w"
+              sizes="(min-width: 1024px) 960px, calc(100vw - 48px)">
+            <img src="./static/images/fig-control-1440.jpg" width="1440" height="493" loading="lazy" decoding="async"
+              alt="Training the low-level controller in simulation. The RL controller follows a moving reference and sends
+              PWM commands to the 8 thrusters at 20 Hz in a simulation with CFD drag and random buoyancy. Simulated
+              AprilTag, DVL and IMU readings with random delay and noise pass through the state estimator, which
+              returns the estimated state. (a) The moving reference along random paths. (b) Drag from OpenFOAM CFD,
+              fitted by an MLP surrogate that maps velocity v, &#969; to force and torque F, &#964;. (c) The reward
+              adds position, velocity, attitude and action terms and subtracts a penalty on opposing thrust; the
+              position term sums a narrow and a wide kernel.">
+          </picture>
+        </figure>
       </div>
     </section>
 
@@ -398,6 +440,53 @@
             model of the vehicle.
           </p>
         </div>
+        <!-- Table I of the paper. Bold marks the best result in each row. It fits phones down to 320px wide;
+             on narrower screens it scrolls sideways inside its box. -->
+        <div class="table-container swirl-results">
+          <table class="table is-narrow">
+            <caption>
+              Successful trials with the same policy. The RL controllers differ only in the drag model: CFD surrogate,
+              MarineGym coefficients, or MuJoCo inertia box.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">Condition</th>
+                <th scope="col" rowspan="2">PID</th>
+                <th scope="col" rowspan="2">MPC</th>
+                <th scope="colgroup" colspan="3">RL; drag model</th>
+              </tr>
+              <tr>
+                <th scope="col">CFD</th>
+                <th scope="col">Coeff.</th>
+                <th scope="col">Box</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Insertion, 10&nbsp;mm clearance</th>
+                <td>2/10</td><td><strong>9/10</strong></td><td><strong>9/10</strong></td><td>0/10</td><td>2/10</td>
+              </tr>
+              <tr>
+                <th scope="row">Insertion, 3&nbsp;mm clearance</th>
+                <td>0/10</td><td>8/10</td><td><strong>9/10</strong></td><td>0/10</td><td>0/10</td>
+              </tr>
+              <tr>
+                <th scope="row" class="swirl-sub"><span class="is-sr-only">Insertion, 3 mm clearance, </span>with changed peg mass</th>
+                <td>0/10</td><td>4/10</td><td><strong>7/10</strong></td><td>0/10</td><td>0/10</td>
+              </tr>
+              <tr>
+                <th scope="row" class="swirl-sub"><span class="is-sr-only">Insertion, 3 mm clearance, </span>with flow</th>
+                <td>0/10</td><td>4/10</td><td><strong>6/10</strong></td><td>0/10</td><td>0/10</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="row">Grasping</th>
+                <td>7/10</td><td><strong>10/10</strong></td><td><strong>10/10</strong></td><td>6/10</td><td>5/10</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -413,6 +502,16 @@
             depth estimator (FoundationStereo), the state estimator and the controller run on a topside computer.
           </p>
         </div>
+        <figure class="swirl-figure is-text-width">
+          <picture>
+            <source type="image/webp" srcset="./static/images/system-960.webp 960w, ./static/images/system-1196.webp 1196w"
+              sizes="(min-width: 784px) 736px, calc(100vw - 48px)">
+            <img src="./static/images/system-960.jpg" width="960" height="334" loading="lazy" decoding="async"
+              alt="The BlueROV2 Heavy used in the experiments, with its parts labeled: eight T200 thrusters, a Water Linked
+              DVL A50, a lithium-ion battery (14.8 V, 18 Ah), a MarineSitu C3 stereo camera, four Lumen Subsea lights,
+              the motor controller housing, and a Newton Subsea gripper.">
+          </picture>
+        </figure>
       </div>
     </section>
 
@@ -463,9 +562,9 @@
             <a href="https://shurans.github.io/">Shuran Song</a><sup>1</sup>
           </li>
           <li>
-            <a class="swirl-person-photo" href="https://profiles.stanford.edu/mark-cutkosky" tabindex="-1" aria-hidden="true">
+            <a class="swirl-person-photo" href="https://bdml.stanford.edu/pmwiki/pmwiki.php/Profiles/MarkCutkosky" tabindex="-1" aria-hidden="true">
               <img src="./static/images/people/mark-cutkosky.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
-            <a href="https://profiles.stanford.edu/mark-cutkosky">Mark Cutkosky</a><sup>1</sup>
+            <a href="https://bdml.stanford.edu/pmwiki/pmwiki.php/Profiles/MarkCutkosky">Mark Cutkosky</a><sup>1</sup>
           </li>
         </ul>
         <p class="swirl-people-notes">

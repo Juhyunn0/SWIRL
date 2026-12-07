@@ -82,6 +82,49 @@ Then update the `alt` text of the `<img>` and the `<figcaption>` in `index.html`
 something new. If the new figure has a different shape, also update the `868` in the first command and the
 `width` and `height` of the `<img>` (the size of `teaser-1344.jpg`).
 
+## Figures and the results table
+
+Figures from the paper sit below the text of their section, without captions:
+
+| Section | PDF in `pic/` | Images in `static/images/` |
+| --- | --- | --- |
+| Policy from Land Demonstrations | `rss-v11-fig2-policy.pdf`, `rss-v13-fig5-tasks.pdf` | `fig-policy-*`, `fig-tasks-*` |
+| CFD-Informed Simulation | `rss-v7-fig3-control.pdf` | `fig-control-*` |
+| System | `system.pdf` | `system-*` |
+
+Each figure is a WebP at 960, 1440 and 1920 px wide (the browser picks a sharp size for each screen) plus
+a 1440 px JPEG for browsers without WebP. `system.pdf` holds a single 1194 × 416 picture, so it is kept at
+its own size (1196 and 960 px) and shown at the width of the text. After changing a figure, regenerate the
+images (needs `brew install poppler imagemagick webp`):
+
+```bash
+bash -c '
+for spec in policy:rss-v11-fig2-policy tasks:rss-v13-fig5-tasks control:rss-v7-fig3-control; do
+  name=${spec%%:*}; pdf=pic/${spec#*:}.pdf
+  # Exactly 1920 px wide, since the figures have frame lines at both edges; the last row is only
+  # partly covered by the page and would be drawn as a light edge, so it is dropped.
+  pdftocairo -png -singlefile -scale-to-x 1920 -scale-to-y -1 "$pdf" /tmp/$name
+  magick /tmp/$name.png -gravity South -chop 0x1 /tmp/$name.png
+  for w in 960 1440 1920; do
+    magick /tmp/$name.png -filter Lanczos -resize ${w}x -strip /tmp/$name-$w.png
+    cwebp -q 85 -m 6 -sharp_yuv /tmp/$name-$w.png -o static/images/fig-$name-$w.webp
+  done
+  magick /tmp/$name-1440.png -strip -quality 84 -interlace JPEG static/images/fig-$name-1440.jpg
+done
+pdftocairo -png -singlefile -r 144 pic/system.pdf /tmp/system
+magick /tmp/system.png -filter Lanczos -resize 960x -strip /tmp/system-960.png
+cwebp -q 85 -m 6 -sharp_yuv /tmp/system.png -o static/images/system-1196.webp
+cwebp -q 85 -m 6 -sharp_yuv /tmp/system-960.png -o static/images/system-960.webp
+magick /tmp/system-960.png -strip -quality 84 -interlace JPEG static/images/system-960.jpg
+'
+```
+
+If a figure changes shape, update the `height` of its `<img>` in `index.html` (the height of its JPEG), and
+update its `alt` text if it shows something new: screen readers read the `alt` text in place of the figure.
+
+The table in Where Precision Comes From is Table I of the paper, written out in `index.html` with its caption.
+To change a result, edit its cell; `<strong>` marks the best result in each row.
+
 ## Fill in the links
 
 The Paper, arXiv, Video and Code links show on the page but do nothing until they have an address.

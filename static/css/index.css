@@ -454,6 +454,133 @@ body {
   line-height: 1.7;
 }
 
+/* Figures from the paper, below a section's text and as wide as the section (960px on desktops).
+   The system picture is a 1196px raster, so it stays at the text's width, where it is still sharp. */
+.swirl-figure {
+  margin: 2rem auto 0;
+}
+
+.swirl-figure + .swirl-figure {
+  margin-top: 2.5rem;
+}
+
+.swirl-figure.is-text-width {
+  max-width: 46rem;
+}
+
+.swirl-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Results table (Table I of the paper), with rules where the paper has them: above and below the
+   table, under the header, under "RL; drag model", and above Grasping. Bold marks the best result
+   in each row. */
+.swirl-results {
+  max-width: 46rem;
+  margin: 2rem auto 0;
+}
+
+.swirl-results .table {
+  margin: 0 auto;
+  border-top: 2px solid #363636;
+  border-bottom: 2px solid #363636;
+  font-variant-numeric: tabular-nums;
+}
+
+.swirl-results caption {
+  caption-side: top;
+  padding-bottom: 0.75rem;
+  color: #4a4a4a;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.swirl-results th,
+.swirl-results td {
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.swirl-results thead th:first-child,
+.swirl-results tbody th {
+  text-align: left;
+}
+
+.swirl-results .table thead th {
+  border-bottom: 1px solid #363636;
+}
+
+.swirl-results .table tbody th,
+.swirl-results .table tbody td {
+  border-bottom-width: 0;
+  font-weight: 400;
+}
+
+.swirl-results .table tbody + tbody tr:first-child > * {
+  border-top: 1px solid #363636;
+}
+
+/* The two variations of the 3 mm insertion, indented under it as in the paper. */
+.swirl-results .table tbody th.swirl-sub {
+  padding-left: 1.75em;
+}
+
+/* Phones: smaller text, tighter cells and conditions over two or three lines, so the table fits
+   phones down to 320px wide; anything narrower scrolls it sideways. */
+@media screen and (max-width: 768px) {
+  .swirl-results .table {
+    font-size: 0.875rem;
+  }
+
+  .swirl-results .table th,
+  .swirl-results .table td {
+    padding-left: 0.4em;
+    padding-right: 0.4em;
+  }
+
+  .swirl-results .table tbody th {
+    min-width: 8.5em;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .swirl-results .table {
+    font-size: 0.8125rem;
+  }
+
+  .swirl-results .table th,
+  .swirl-results .table td {
+    padding-left: 0.3em;
+    padding-right: 0.3em;
+  }
+
+  .swirl-results .table tbody th {
+    min-width: 6.5em;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .swirl-results .table th,
+  .swirl-results .table td {
+    padding-left: 0.25em;
+    padding-right: 0.25em;
+  }
+
+  .swirl-results .table tbody th {
+    min-width: 5.75em;
+  }
+
+  .swirl-results .table tbody th.swirl-sub {
+    padding-left: 1em;
+  }
+}
+
 /* ---------- Paper, authors and BibTeX ---------- */
 
 /* As on UMI-Underwater: a 128px round photo above each name, four people to a row from tablet
