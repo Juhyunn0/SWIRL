@@ -180,6 +180,10 @@ and has no tab. As on UMI-Underwater, the System & Paper tab leads to System, an
 BibTeX (`#paper`) follows it as the last section. To rename a section, change both its tab and its `<h2>`;
 to add one, copy a `<section class="section swirl-section">` with a new `id` and add a tab with the
 matching `href`.
+
+The page always opens at the cover: a short script in `<head>` stops the browser from bringing back the
+old scroll position on reload and drops a `#id` from the address, and the tabs scroll to their section
+without adding one. So a link to `…/SWIRL/#results` opens at the cover too.
 Five tabs of this length fit in one row from 1024px wide and wrap to two rows on tablets (and on wider
 screens only when a reader enlarges text spacing); a sixth would need shorter titles. Phones don't show the
 tabs, as on UMI-Underwater.
