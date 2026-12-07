@@ -15,6 +15,12 @@ python3 -m http.server 8000   # run from this folder
 
 Then open http://localhost:8000.
 
+## After changing the styles
+
+`index.html` loads `static/css/index.css?v=…`. Change the `v` value (to anything new, such as the first
+characters of `md5 -q static/css/index.css`) whenever you change `index.css`. GitHub Pages lets browsers
+reuse a file for 10 minutes, so without a new `v` a visitor can get the new page with the old styles.
+
 ## Change the cover video
 
 The cover plays `static/videos/teaser.mp4` (1920 × 1080) on tablets and desktops, and
@@ -90,12 +96,12 @@ Figures from the paper sit below the text of their section, without captions:
 | --- | --- | --- |
 | Policy from Land Demonstrations | `rss-v11-fig2-policy.pdf`, `rss-v13-fig5-tasks.pdf` | `fig-policy-*`, `fig-tasks-*` |
 | CFD-Informed Simulation | `rss-v7-fig3-control.pdf` | `fig-control-*` |
-| System | `system.pdf` | `system-*` |
+| System | `system.pdf` | `fig-system-*` |
 
 Each figure is a WebP at 960, 1440 and 1920 px wide (the browser picks a sharp size for each screen) plus
-a 1440 px JPEG for browsers without WebP. `system.pdf` holds a single 1194 × 416 picture, so it is kept at
-its own size (1196 and 960 px) and shown at the width of the text. After changing a figure, regenerate the
-images (needs `brew install poppler imagemagick webp`):
+a 1440 px JPEG for browsers without WebP. `system.pdf` is made of pictures rather than drawings (the larger
+is 1368 px wide), so it is rendered at about that resolution, 1370 px, and at 960 px, with a 960 px JPEG.
+After changing a figure, regenerate the images (needs `brew install poppler imagemagick webp`):
 
 ```bash
 bash -c '
@@ -111,16 +117,19 @@ for spec in policy:rss-v11-fig2-policy tasks:rss-v13-fig5-tasks control:rss-v7-f
   done
   magick /tmp/$name-1440.png -strip -quality 84 -interlace JPEG static/images/fig-$name-1440.jpg
 done
-pdftocairo -png -singlefile -r 144 pic/system.pdf /tmp/system
+pdftocairo -png -singlefile -scale-to-x 1370 -scale-to-y -1 pic/system.pdf /tmp/system
+magick /tmp/system.png -gravity South -chop 0x1 /tmp/system.png
 magick /tmp/system.png -filter Lanczos -resize 960x -strip /tmp/system-960.png
-cwebp -q 85 -m 6 -sharp_yuv /tmp/system.png -o static/images/system-1196.webp
-cwebp -q 85 -m 6 -sharp_yuv /tmp/system-960.png -o static/images/system-960.webp
-magick /tmp/system-960.png -strip -quality 84 -interlace JPEG static/images/system-960.jpg
+cwebp -q 85 -m 6 -sharp_yuv /tmp/system.png -o static/images/fig-system-1370.webp
+cwebp -q 85 -m 6 -sharp_yuv /tmp/system-960.png -o static/images/fig-system-960.webp
+magick /tmp/system-960.png -strip -quality 84 -interlace JPEG static/images/fig-system-960.jpg
 '
 ```
 
 If a figure changes shape, update the `height` of its `<img>` in `index.html` (the height of its JPEG), and
 update its `alt` text if it shows something new: screen readers read the `alt` text in place of the figure.
+If a system picture is replaced by one of a different size, change 1370 to the width of its larger picture
+in the new PDF (`pdfimages -list pic/system.pdf` shows it), here and in the `srcset` in `index.html`.
 
 The table in Where Precision Comes From is Table I of the paper, written out in `index.html` with its caption.
 To change a result, edit its cell; `<strong>` marks the best result in each row.

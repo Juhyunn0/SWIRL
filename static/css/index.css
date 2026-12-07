@@ -454,18 +454,13 @@ body {
   line-height: 1.7;
 }
 
-/* Figures from the paper, below a section's text and as wide as the section (960px on desktops).
-   The system picture is a 1196px raster, so it stays at the text's width, where it is still sharp. */
+/* Figures from the paper, below a section's text and as wide as the section (960px on desktops). */
 .swirl-figure {
   margin: 2rem auto 0;
 }
 
 .swirl-figure + .swirl-figure {
   margin-top: 2.5rem;
-}
-
-.swirl-figure.is-text-width {
-  max-width: 46rem;
 }
 
 .swirl-figure img {

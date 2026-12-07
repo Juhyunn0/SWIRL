@@ -24,7 +24,8 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
+  <!-- Change ?v= whenever index.css changes, so browsers that kept the old file fetch the new one (README.md). -->
+  <link rel="stylesheet" href="./static/css/index.css?v=00f6ec37">
 </head>
 
 <body>
@@ -502,14 +503,19 @@
             depth estimator (FoundationStereo), the state estimator and the controller run on a topside computer.
           </p>
         </div>
-        <figure class="swirl-figure is-text-width">
+        <figure class="swirl-figure">
           <picture>
-            <source type="image/webp" srcset="./static/images/system-960.webp 960w, ./static/images/system-1196.webp 1196w"
-              sizes="(min-width: 784px) 736px, calc(100vw - 48px)">
-            <img src="./static/images/system-960.jpg" width="960" height="334" loading="lazy" decoding="async"
-              alt="The BlueROV2 Heavy used in the experiments, with its parts labeled: eight T200 thrusters, a Water Linked
-              DVL A50, a lithium-ion battery (14.8 V, 18 Ah), a MarineSitu C3 stereo camera, four Lumen Subsea lights,
-              the motor controller housing, and a Newton Subsea gripper.">
+            <source type="image/webp" srcset="./static/images/fig-system-960.webp 960w, ./static/images/fig-system-1370.webp 1370w"
+              sizes="(min-width: 1024px) 960px, calc(100vw - 48px)">
+            <img src="./static/images/fig-system-960.jpg" width="960" height="700" loading="lazy" decoding="async"
+              alt="Top: the BlueROV2 Heavy used in the experiments, with its parts labeled: eight T200 thrusters, a Water
+              Linked DVL A50, a lithium-ion battery (14.8 V, 18 Ah), a MarineSitu C3 stereo camera, four Lumen Subsea
+              lights, the motor controller housing, and a Newton Subsea gripper. Bottom: the system diagram. On the
+              BlueROV2, the IMU (200 Hz), pressure sensor (10 Hz) and RGB camera (1080p, 30 Hz) feed a Raspberry Pi 4
+              with the Navigator flight controller and BlueOS, which drives the eight T200 thrusters, four lights and
+              the Newton gripper. The Water Linked DVL A50 (15 Hz) and the C3 stereo camera (20 Hz) connect to a
+              GigaBlox SFP, labeled with a 92 Mbit/s limit, which also links to the Raspberry Pi and runs over a 50 m
+              fiber-optic tether to the topside computer (RTX 5090), where an Xbox controller is plugged in.">
           </picture>
         </figure>
       </div>
