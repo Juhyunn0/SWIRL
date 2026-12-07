@@ -399,9 +399,11 @@ body {
   outline-offset: -3px;
 }
 
+/* The link buttons sit on the video too, so their focus ring gets the same dark band as the names. */
 .swirl-links a.button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(0, 20, 28, 0.7);
 }
 
 /* ---------- Sections ---------- */
