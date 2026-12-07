@@ -68,7 +68,8 @@ body {
 .swirl-title,
 .swirl-subtitle,
 .swirl-authors,
-.swirl-affiliations {
+.swirl-affiliations,
+.swirl-contact {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 0 0.9em rgba(0, 0, 0, 0.35);
 }
 
@@ -121,9 +122,11 @@ body {
 
 /* Authors and affiliations, styled as on UMI-Underwater: italic, 1.5rem / 1.2rem, and
    1.25rem / 1rem on phones. They are at 95% opacity rather than UMI-Underwater's 85%,
-   which is too faint on this bright video. */
+   which is too faint on this bright video. The corresponding contact below them matches,
+   a little smaller. */
 .swirl-authors,
-.swirl-affiliations {
+.swirl-affiliations,
+.swirl-contact {
   font-style: italic;
   opacity: 0.95;
   text-wrap: balance;
@@ -138,6 +141,11 @@ body {
   margin-top: 0.25rem;
 }
 
+.swirl-contact {
+  font-size: 0.9375rem;
+  margin-top: 0.5rem;
+}
+
 @media screen and (min-width: 769px) {
   .swirl-authors {
     font-size: 1.5rem;
@@ -145,6 +153,24 @@ body {
 
   .swirl-affiliations {
     font-size: 1.2rem;
+  }
+
+  .swirl-contact {
+    font-size: 1.1rem;
+  }
+}
+
+/* On the narrowest phones (320px) the names, affiliations and contact wrap onto more lines;
+   slightly smaller names (four lines instead of five) and a smaller contact line keep the
+   cover within a 320 x 548 screen. */
+@media screen and (max-width: 359px) {
+  .swirl-authors {
+    font-size: 1.125rem;
+  }
+
+  .swirl-contact {
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
   }
 }
 
@@ -162,6 +188,28 @@ body {
   line-height: 0;                   /* superscripts don't push wrapped lines apart */
 }
 
+/* The names link to each person's homepage. They stay white, as on UMI-Underwater, and are
+   underlined under the pointer. The contact address is always underlined, so it reads as a link
+   on the video. The keyboard focus ring is white with a dark band on both sides, as on the pause
+   button, so it shows on bright frames. */
+.swirl-authors a:hover,
+.swirl-contact a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.swirl-contact a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.swirl-authors a:focus-visible,
+.swirl-contact a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 6px rgba(0, 20, 28, 0.7);
+}
+
 /* ---------- Cover video ---------- */
 
 .swirl-hero .hero-video {
@@ -174,11 +222,15 @@ body {
   object-fit: cover;                /* Bulma's video{max-width:100%} would otherwise letterbox the clip */
 }
 
-/* When iOS blocks autoplay (Low Power Mode) it draws a large play button on the video;
-   the pause / play button below does that job. */
-.swirl-hero .hero-video video::-webkit-media-controls-start-playback-button {
-  display: none !important;
-  -webkit-appearance: none;
+/* Where Safari holds the video back (Low Power Mode), the script lays the clip over it as an image,
+   cropped the same way. */
+.swirl-hero .hero-video picture img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Pause / play button in the bottom-right corner of the cover, above the section tabs. */
@@ -207,9 +259,11 @@ body {
   background-color: rgba(0, 20, 28, 0.65);
 }
 
+/* A white focus ring with a dark band on both sides, so it shows on bright and dark frames alike. */
 .swirl-video-toggle:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(0, 20, 28, 0.7);
 }
 
 .swirl-video-toggle svg {
@@ -396,6 +450,92 @@ body {
   margin-right: auto;
   font-size: 1.125rem;
   line-height: 1.7;
+}
+
+/* ---------- Paper, authors and BibTeX ---------- */
+
+/* As on UMI-Underwater: a 128px round photo above each name, four people to a row from tablet
+   width and two on phones. */
+.swirl-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+@media screen and (min-width: 769px) {
+  .swirl-people {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 2.25rem;
+  }
+}
+
+.swirl-people li {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.swirl-person-photo {
+  display: block;
+  width: 8rem;
+  height: 8rem;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+}
+
+.swirl-person-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(10, 10, 10, 0.12);   /* keeps the circle where a photo is white at its edge */
+}
+
+.swirl-people a {
+  color: #2160c4;                   /* 5.9:1 on white (WCAG AA); the footer links are the same blue */
+}
+
+.swirl-people a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.swirl-people a:focus-visible {
+  outline: 2px solid #2160c4;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.swirl-people sup,
+.swirl-people-notes sup {
+  line-height: 0;                   /* superscripts don't push wrapped lines apart */
+}
+
+.swirl-people-notes {
+  margin-top: 1.5rem;
+  color: #4a4a4a;
+  text-align: center;
+}
+
+/* The BibTeX, broken into lines by hand so it fits from tablet width up. On phones it scrolls
+   sideways, as on UMI-Underwater; it takes keyboard focus so it can be scrolled without a mouse. */
+.swirl-bibtex {
+  max-width: 46rem;
+  margin: 2rem auto 0;
+  border-radius: 0.5rem;
+}
+
+.swirl-bibtex:focus-visible {
+  outline: 2px solid #2160c4;
+  outline-offset: 2px;
+}
+
+.swirl-bibtex,
+.swirl-bibtex code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 }
 
 /* ---------- Footer ---------- */

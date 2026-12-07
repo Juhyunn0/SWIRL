@@ -30,15 +30,16 @@
 <body>
   <main>
     <section class="hero is-link is-fullheight swirl-hero">
-      <!-- Cover video, as on UMI-Underwater. Phones (768px and narrower) get a portrait crop of the same clip,
-           so they download less. For visitors who ask for reduced motion neither source matches, so nothing
-           downloads unless they press play. The script after this section picks the matching poster and runs
-           the pause button. README.md has the commands that make the clips and the posters. -->
+      <!-- Cover video, as on UMI-Underwater. It plays by itself for every visitor, muted and on a loop:
+           the script after this section starts it. It has no autoplay attribute on purpose, because Safari
+           in Low Power Mode draws its own large play button over a video that has one. Phones (768px and
+           narrower) get a portrait crop of the same clip, so they download less. The script also picks the
+           matching poster, keeps the clip playing where a browser holds video back, and runs the pause
+           button. README.md has the commands that make the clips and the posters. -->
       <div class="hero-video is-block-mobile" aria-hidden="true">
-        <video playsinline autoplay muted loop disablepictureinpicture disableremoteplayback>
-          <source src="./static/videos/teaser.mp4" type="video/mp4"
-            media="(min-width: 769px) and (prefers-reduced-motion: no-preference)">
-          <source src="./static/videos/teaser-mobile.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+        <video playsinline muted loop disablepictureinpicture disableremoteplayback>
+          <source src="./static/videos/teaser.mp4" type="video/mp4" media="(min-width: 769px)">
+          <source src="./static/videos/teaser-mobile.mp4" type="video/mp4">
         </video>
       </div>
 
@@ -82,23 +83,30 @@
             <span>Precise and Robust Underwater Manipulation</span>
             <span>with <span class="nowrap">Sim-to-Real</span> Controller</span>
           </p>
+          <!-- Each name links to the person's homepage. The same address is on the photo and the name in
+               "Paper, Authors, and BibTeX" below; change all three when one moves. -->
           <p class="swirl-authors">
             <span>
-              <span class="author-block">Juhyun Jung<sup>1</sup>,</span>
-              <span class="author-block">Hao Li<sup>1</sup>,</span>
-              <span class="author-block">Max Du<sup>1</sup>,</span>
-              <span class="author-block">Jaden Clark<sup>1</sup>,</span>
+              <span class="author-block"><a href="https://juhyunn0.github.io/">Juhyun Jung</a><sup>1</sup>,</span>
+              <span class="author-block"><a href="https://hao-l1.github.io/">Hao Li</a><sup>1</sup>,</span>
+              <span class="author-block"><a href="https://maximiliandu.com/">Max Du</a><sup>1</sup>,</span>
+              <span class="author-block"><a href="https://jadenvc.github.io/">Jaden Clark</a><sup>1</sup>,</span>
             </span>
             <span>
               <span class="author-block">Keunjae Kwak<sup>2</sup>,</span>
-              <span class="author-block">Joshua Citron<sup>1</sup>,</span>
-              <span class="author-block">Shuran Song<sup>1</sup>,</span>
-              <span class="author-block">Mark Cutkosky<sup>1</sup></span>
+              <span class="author-block"><a href="https://citroncode.github.io/">Joshua Citron</a><sup>1</sup>,</span>
+              <span class="author-block"><a href="https://shurans.github.io/">Shuran Song</a><sup>1</sup>,</span>
+              <span class="author-block"><a href="https://profiles.stanford.edu/mark-cutkosky">Mark Cutkosky</a><sup>1</sup></span>
             </span>
           </p>
           <p class="swirl-affiliations">
             <span class="author-block"><sup>1</sup>Stanford University,</span>
             <span class="author-block"><sup>2</sup>University of Maryland</span>
+          </p>
+          <p class="swirl-contact">
+            <span class="nowrap">Corresponding contact:</span>
+            <span class="nowrap">Juhyun Jung (JJ) &ndash;</span>
+            <a class="nowrap" href="mailto:jj0523@stanford.edu">jj0523@stanford.edu</a>
           </p>
 
           <!-- The same four links as the bar above, as buttons below 1024px (as on UMI-Underwater's phone layout). -->
@@ -150,63 +158,157 @@
             <li><a href="#controller">Sim-to-Real Controller</a></li>
             <li><a href="#simulation">CFD-Informed Simulation</a></li>
             <li><a href="#results">Where Precision Comes From</a></li>
-            <li><a href="#paper">System &amp; Paper</a></li>
+            <li><a href="#system">System &amp; Paper</a></li>
           </ul>
         </nav>
       </div>
     </section>
 
     <script>
-      // Cover video: use the poster made from the clip for this screen size (the same test as the first
-      // <source>), and run the pause / play button. For visitors who ask for reduced motion no <source>
-      // matched, so the clip is loaded here, only once they press play.
+      // Cover video. This script starts it for every visitor; the round button pauses and resumes it.
+      // - The poster is made from the clip for this screen size (the same test as the first <source>).
+      // - Safari on a Mac or iPhone in Low Power Mode plays no video until the visitor clicks or taps, but it
+      //   still plays an MP4 shown as an image, so there the clip plays as an image laid over the video.
+      //   Pausing it shows the still poster; pressing play then switches to the video itself, which Safari
+      //   allows after that click.
+      // - Other browsers that hold video back (for example when a visitor's settings block autoplay) start
+      //   the clip at the first click or tap anywhere on the page.
       (function () {
         var video = document.querySelector('.swirl-hero .hero-video video');
         var button = document.querySelector('.swirl-video-toggle');
         if (!video || !button) return;
 
         var desktop = window.matchMedia('(min-width: 769px)').matches;
-        video.poster = desktop ? './static/images/cover-poster.webp' : './static/images/cover-poster-mobile.webp';
+        var clip = desktop ? './static/videos/teaser.mp4' : './static/videos/teaser-mobile.mp4';
+        var poster = desktop ? './static/images/cover-poster.webp' : './static/images/cover-poster-mobile.webp';
+        video.poster = poster;
 
-        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var noSource = reduceMotion.matches;
         var pausedByVisitor = false;
+        var imageClip = null;               // the <picture> that shows the clip as an image, in Safari
+        var triedImageClip = false;
+        var videoSources = null;            // the video's <source>s, set aside while the image clip is up
+
+        function isPlaying() {
+          return imageClip ? !pausedByVisitor : !video.paused;
+        }
 
         function showState() {
-          button.classList.toggle('is-paused', video.paused);
-          button.setAttribute('aria-label', video.paused ? 'Play the cover video' : 'Pause the cover video');
+          var playing = isPlaying();
+          button.classList.toggle('is-paused', !playing);
+          button.setAttribute('aria-label', playing ? 'Pause the cover video' : 'Play the cover video');
+        }
+
+        // While the image clip is up, the video underneath needs no download of its own (Safari would
+        // otherwise fetch the whole clip twice). The sources come back when the image clip goes.
+        function setVideoSourcesAside() {
+          videoSources = [].slice.call(video.querySelectorAll('source'));
+          videoSources.forEach(function (source) { video.removeChild(source); });
+          video.load();                     // stops the download; the poster stays
+        }
+
+        function restoreVideoSources() {
+          if (!videoSources) return;
+          videoSources.forEach(function (source) { video.appendChild(source); });
+          videoSources = null;
+          video.load();
+        }
+
+        function removeImageClip() {
+          if (imageClip.parentNode) imageClip.parentNode.removeChild(imageClip);
+          imageClip = null;
+          restoreVideoSources();
+        }
+
+        // <picture> picks the MP4 only in browsers that can show one as an image (Safari). The others pick
+        // the poster; the picture is then taken away again, and the first click or tap starts the video.
+        function showImageClip() {
+          var picture = document.createElement('picture');
+          var source = document.createElement('source');
+          var img = document.createElement('img');
+          source.type = 'video/mp4';
+          source.srcset = clip;
+          img.alt = '';
+          picture.appendChild(source);
+          picture.appendChild(img);
+          function giveUp() {
+            if (imageClip !== picture) return;
+            removeImageClip();
+            showState();
+          }
+          img.addEventListener('load', function check() {
+            // A pause before the MP4 arrives takes its <source> out, so the poster loads instead. That says
+            // nothing about the MP4, so keep waiting.
+            if (!picture.querySelector('source')) return;
+            img.removeEventListener('load', check);
+            if (img.currentSrc.indexOf('.mp4') === -1) giveUp();
+          });
+          img.addEventListener('error', giveUp);
+          img.src = poster;                 // set last, so the browser picks between the MP4 and this poster once
+          video.parentNode.appendChild(picture);
+          imageClip = picture;
+          setVideoSourcesAside();
+          showState();
         }
 
         function play() {
-          if (noSource) {
-            noSource = false;
-            video.src = desktop ? './static/videos/teaser.mp4' : './static/videos/teaser-mobile.mp4';
-          }
           var started = video.play();
-          if (started && started.catch) started.catch(showState);   // e.g. iOS Low Power Mode blocks autoplay
+          if (started && started.catch) {
+            started.catch(function (error) {
+              if (error && error.name === 'NotAllowedError' && !pausedByVisitor && !triedImageClip) {
+                triedImageClip = true;
+                showImageClip();
+              }
+              showState();
+            });
+          }
+        }
+
+        function resume() {
+          if (!imageClip && !pausedByVisitor && video.paused) play();
         }
 
         video.addEventListener('play', showState);
         video.addEventListener('pause', showState);
 
         button.addEventListener('click', function () {
-          if (video.paused) {
+          if (imageClip && !pausedByVisitor) {
+            // Pause the image clip: without its MP4 <source> it shows the still poster.
+            var source = imageClip.querySelector('source');
+            if (source) imageClip.removeChild(source);
+            pausedByVisitor = true;
+            showState();
+          } else if (imageClip || video.paused) {
+            // Play. Over the paused image clip, this click lets Safari play the video itself, so switch to it.
+            if (imageClip) removeImageClip();
             pausedByVisitor = false;
             play();
+            showState();
           } else {
             pausedByVisitor = true;
             video.pause();
           }
         });
 
-        if (reduceMotion.addEventListener) {
-          reduceMotion.addEventListener('change', function () {
-            if (reduceMotion.matches) video.pause();
-            else if (!pausedByVisitor) play();
-          });
+        // Where the video is held back, the first click or tap anywhere starts it (the button does its own).
+        function onFirstGesture(event) {
+          if (!button.contains(event.target)) resume();
         }
+        document.addEventListener('click', onFirstGesture, true);
+        document.addEventListener('touchend', onFirstGesture, true);
+        video.addEventListener('playing', function () {
+          document.removeEventListener('click', onFirstGesture, true);
+          document.removeEventListener('touchend', onFirstGesture, true);
+        });
 
-        if (!reduceMotion.matches) play();
+        // Keep playing when the visitor comes back from another tab, or to this page with the Back button.
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) resume();
+        });
+        window.addEventListener('pageshow', function (event) {
+          if (event.persisted) resume();
+        });
+
+        play();
         showState();
         button.hidden = false;
       })();
@@ -299,18 +401,89 @@
       </div>
     </section>
 
-    <section class="section swirl-section" id="paper">
+    <!-- The "System & Paper" tab leads here; the paper's authors and BibTeX follow right after, as on
+         UMI-Underwater. -->
+    <section class="section swirl-section" id="system">
       <div class="container is-max-desktop">
-        <h2 class="title is-1 has-text-centered">System &amp; Paper</h2>
+        <h2 class="title is-1 has-text-centered">System</h2>
         <div class="content swirl-prose">
           <p>
             All experiments use a BlueROV2 Heavy with a stereo camera and a gripper fixed to its body, in an indoor
             tank measuring 4.8&nbsp;m&nbsp;&times;&nbsp;2.4&nbsp;m with water 1&nbsp;m deep. The policy, the stereo
             depth estimator (FoundationStereo), the state estimator and the controller run on a topside computer.
           </p>
-          <!-- Replace this line with the BibTeX once the paper is on arXiv. -->
-          <p>The paper and its BibTeX are coming soon.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Paper, authors and BibTeX, as on UMI-Underwater (the corresponding contact is on the cover).
+         Each person's photo and name link to their homepage (the same addresses as the names on the cover;
+         change all three when one moves). The photo's link is skipped by the Tab key and by screen readers, so
+         each person is one link for them. Photos are 384 x 384 JPEGs in static/images/people/; README.md
+         says how to add or change one. -->
+    <section class="section swirl-section" id="paper">
+      <div class="container is-max-desktop">
+        <h2 class="title is-1 has-text-centered">Paper, Authors, and BibTeX</h2>
+        <ul class="swirl-people">
+          <li>
+            <a class="swirl-person-photo" href="https://juhyunn0.github.io/" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/juhyun-jung.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://juhyunn0.github.io/">Juhyun Jung</a><sup>1</sup>
+          </li>
+          <li>
+            <a class="swirl-person-photo" href="https://hao-l1.github.io/" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/hao-li.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://hao-l1.github.io/">Hao Li</a><sup>1</sup>
+          </li>
+          <li>
+            <a class="swirl-person-photo" href="https://maximiliandu.com/" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/max-du.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://maximiliandu.com/">Max Du</a><sup>1</sup>
+          </li>
+          <li>
+            <a class="swirl-person-photo" href="https://jadenvc.github.io/" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/jaden-clark.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://jadenvc.github.io/">Jaden Clark</a><sup>1</sup>
+          </li>
+          <li>
+            <!-- No homepage yet. To add one, turn this <span> into <a class="swirl-person-photo" href="..."
+                 tabindex="-1" aria-hidden="true">, put the name in <a href="...">, and link the name on the cover. -->
+            <span class="swirl-person-photo">
+              <img src="./static/images/people/keunjae-kwak.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></span>
+            Keunjae Kwak<sup>2</sup>
+          </li>
+          <li>
+            <a class="swirl-person-photo" href="https://citroncode.github.io/" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/joshua-citron.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://citroncode.github.io/">Joshua Citron</a><sup>1</sup>
+          </li>
+          <li>
+            <a class="swirl-person-photo" href="https://shurans.github.io/" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/shuran-song.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://shurans.github.io/">Shuran Song</a><sup>1</sup>
+          </li>
+          <li>
+            <a class="swirl-person-photo" href="https://profiles.stanford.edu/mark-cutkosky" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/mark-cutkosky.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://profiles.stanford.edu/mark-cutkosky">Mark Cutkosky</a><sup>1</sup>
+          </li>
+        </ul>
+        <p class="swirl-people-notes">
+          <span class="author-block"><sup>1</sup>Stanford University,</span>
+          <span class="author-block"><sup>2</sup>University of Maryland</span>
+        </p>
+        <!-- Update the BibTeX when the paper is out (for example, replace journal = {Preprint} with the
+             arXiv identifier or the venue). Lines are broken by hand; BibTeX reads a line break as a space.
+             On phones the block scrolls sideways; tabindex lets keyboard users scroll it too. -->
+        <pre class="swirl-bibtex" tabindex="0" role="region" aria-label="BibTeX"><code>@article{jung2026swimoutofsim,
+  title   = {{Swim-out-of-Sim}: Precise and Robust Underwater
+             Manipulation with Sim-to-Real Controller},
+  author  = {Jung, Juhyun and Li, Hao and Du, Max and Clark, Jaden and
+             Kwak, Keunjae and Citron, Joshua and Song, Shuran and
+             Cutkosky, Mark},
+  journal = {Preprint},
+  year    = {2026}
+}</code></pre>
       </div>
     </section>
   </main>

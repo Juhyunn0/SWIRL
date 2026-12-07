@@ -45,7 +45,7 @@ the clips, so the colors don't jump when a clip starts. Keep the clips small: Gi
 100 MB, and these are about 4.3 MB and 1.5 MB.
 
 Keep the action in the middle of the frame. From 1024px wide the links bar and the section tabs cover the
-top and bottom of the clip (about 8% each at 1440 × 780, 11% at 1920 × 950 and 15% at 1366 × 768), and phones
+top and bottom of the clip (about 8% each at 1440 × 780, 11% at 1920 × 950 and 15% at 1366 × 625, the window of a 1366 × 768 laptop), and phones
 show only the middle third of its width.
 
 The `.overlay` in `static/css/index.css` darkens the video most behind the text (0.42) and least at the
@@ -53,8 +53,13 @@ edges (0.12). Raise the first value if the text is hard to read on a new clip, o
 more color at the edges. The background color of `.hero.is-link.swirl-hero` is the clip's average color,
 shown until the poster loads.
 
-The round button in the bottom-right corner of the cover pauses and resumes the clip. Visitors who turn on
-reduced motion in their system settings see the poster; the clip loads only if they press that button.
+The clip plays by itself for every visitor, and the round button in the bottom-right corner of the cover
+pauses and resumes it. The script in `index.html` starts it; the `<video>` has no `autoplay` attribute on
+purpose, because Safari in Low Power Mode draws its own large play button over a video that has one.
+Safari on a Mac or iPhone in Low Power Mode plays no video until the visitor clicks or taps, so there the
+script shows the same MP4 as an image, which Safari still plays (it does the same when a visitor has set
+Safari never to autoplay); after a pause, pressing play switches to the video itself. Other browsers that
+hold video back start the clip at the first click or tap on the page.
 
 ## Fig. 1
 
@@ -88,15 +93,39 @@ To host the paper PDF here, as UMI-Underwater does, save it in `static/pdfs/` an
 `./static/pdfs/<name>.pdf`. When Paper links to a PDF, put `<span class="is-sr-only"> (PDF)</span>` after
 `<span>Paper</span>` in both places, so screen readers say that it opens a PDF.
 
-Once the paper is on arXiv, replace the "coming soon" line at the end of the System & Paper section with
-the BibTeX.
+Once the paper is on arXiv, update the BibTeX at the end of the page (for example, replace
+`journal = {Preprint}` with the arXiv identifier or the venue).
+
+## Authors
+
+The names on the cover link to each person's homepage, and the corresponding contact is under them. The
+Paper, Authors, and BibTeX section at the end of the page shows each person's photo and name with the same
+link, then the BibTeX. Each homepage address is in `index.html` three times (the name on the cover, and the
+photo and the name at the end); change all three when one moves. Keunjae Kwak has no homepage yet: his
+photo and name are plain text, and a comment next to them says how to link them.
+
+Photos are 384 × 384 JPEGs in `static/images/people/`, cropped square around the face; they show at 128px,
+so they stay sharp on phones with 3x screens. To add or replace one (needs `brew install imagemagick`):
+
+```bash
+magick NEW-PHOTO.jpg -auto-orient -profile "/System/Library/ColorSync/Profiles/sRGB Profile.icc" \
+  -crop 600x600+85+0 +repage -filter Lanczos -resize 384x384 -strip -quality 82 -interlace JPEG \
+  static/images/people/first-last.jpg
+```
+
+`600x600+85+0` is the square to keep: its size, then its left and top edge in the original photo's pixels.
+Choose it so the head fills about half of the square. The `-profile` step converts photos from an iPhone or
+a Mac screenshot (Display P3) to the colors browsers expect. A new person also needs an `<li>` in the
+`swirl-people` list (copy one) and their name in the cover's author list and in the BibTeX.
 
 ## Sections
 
 The tabs at the bottom of the cover link to the sections below it by id
-(`#policy`, `#controller`, `#simulation`, `#results`, `#paper`). Fig. 1 (`#overview`) comes before them
-and has no tab. To rename a section, change both its tab and its `<h2>`; to add one, copy a
-`<section class="section swirl-section">` with a new `id` and add a tab with the matching `href`.
+(`#policy`, `#controller`, `#simulation`, `#results`, `#system`). Fig. 1 (`#overview`) comes before them
+and has no tab. As on UMI-Underwater, the System & Paper tab leads to System, and Paper, Authors, and
+BibTeX (`#paper`) follows it as the last section. To rename a section, change both its tab and its `<h2>`;
+to add one, copy a `<section class="section swirl-section">` with a new `id` and add a tab with the
+matching `href`.
 Five tabs of this length fit in one row from 1024px wide and wrap to two rows on tablets (and on wider
 screens only when a reader enlarges text spacing); a sixth would need shorter titles. Phones don't show the
 tabs, as on UMI-Underwater.
