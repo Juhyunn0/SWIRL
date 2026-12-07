@@ -25,7 +25,7 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <!-- Change ?v= whenever index.css changes, so browsers that kept the old file fetch the new one (README.md). -->
-  <link rel="stylesheet" href="./static/css/index.css?v=00f6ec37">
+  <link rel="stylesheet" href="./static/css/index.css?v=96c982bb">
 </head>
 
 <body>
@@ -419,8 +419,8 @@
               AprilTag, DVL and IMU readings with random delay and noise pass through the state estimator, which
               returns the estimated state. (a) The moving reference along random paths. (b) Drag from OpenFOAM CFD,
               fitted by an MLP surrogate that maps velocity v, &#969; to force and torque F, &#964;. (c) The reward
-              adds position, velocity, attitude and action terms and subtracts a penalty on opposing thrust; the
-              position term sums a narrow and a wide kernel.">
+              adds position, velocity, attitude and action terms and subtracts a penalty that includes opposing
+              thrust; the position term sums a narrow and a wide kernel.">
           </picture>
         </figure>
       </div>
@@ -449,6 +449,8 @@
               Successful trials with the same policy. The RL controllers differ only in the drag model: CFD surrogate,
               MarineGym coefficients, or MuJoCo inertia box.
             </caption>
+            <colgroup span="3"></colgroup>
+            <colgroup span="3"></colgroup>
             <thead>
               <tr>
                 <th scope="col" rowspan="2">Condition</th>
@@ -515,9 +517,9 @@
               lights, the motor controller housing, and a Newton Subsea gripper. Bottom: the system diagram. On the
               BlueROV2, the IMU (200 Hz), pressure sensor (10 Hz) and RGB camera (1080p, 30 Hz) feed a Raspberry Pi 4
               with the Navigator flight controller and BlueOS, which drives the eight T200 thrusters, four lights and
-              the Newton gripper. The Water Linked DVL A50 (15 Hz) and the C3 stereo camera (20 Hz) connect to a
-              GigaBlox SFP, labeled with a 92 Mbit/s limit, which also links to the Raspberry Pi and runs over a 50 m
-              fiber-optic tether to the topside computer (RTX 5090), where an Xbox controller is plugged in.">
+              the Newton gripper. The Water Linked DVL A50 (15 Hz) and the C3 stereo camera (20 Hz, its link marked
+              with a 92 Mbit/s limit) connect to a GigaBlox SFP, which also links to the Raspberry Pi and runs over a
+              50 m fiber-optic tether to the topside computer (RTX 5090), where an Xbox controller is plugged in.">
           </picture>
         </figure>
       </div>

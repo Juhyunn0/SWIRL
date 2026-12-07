@@ -493,15 +493,17 @@ body {
   text-align: left;
 }
 
-.swirl-results th,
-.swirl-results td {
+/* Results centered in their columns, as in the paper; the conditions left-aligned. The :not([align])
+   matches Bulma's own rule, which would otherwise win. */
+.swirl-results .table th:not([align]),
+.swirl-results .table td:not([align]) {
   text-align: center;
   vertical-align: middle;
   white-space: nowrap;
 }
 
-.swirl-results thead th:first-child,
-.swirl-results tbody th {
+.swirl-results .table thead th:first-child:not([align]),
+.swirl-results .table tbody th:not([align]) {
   text-align: left;
 }
 
@@ -537,7 +539,7 @@ body {
     padding-right: 0.4em;
   }
 
-  .swirl-results .table tbody th {
+  .swirl-results .table tbody th:not([align]) {
     min-width: 8.5em;
     white-space: normal;
     text-wrap: balance;
@@ -555,7 +557,7 @@ body {
     padding-right: 0.3em;
   }
 
-  .swirl-results .table tbody th {
+  .swirl-results .table tbody th:not([align]) {
     min-width: 6.5em;
   }
 }
@@ -567,7 +569,7 @@ body {
     padding-right: 0.25em;
   }
 
-  .swirl-results .table tbody th {
+  .swirl-results .table tbody th:not([align]) {
     min-width: 5.75em;
   }
 
