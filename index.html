@@ -505,9 +505,11 @@
         </div>
         <figure class="swirl-figure">
           <picture>
-            <source type="image/webp" srcset="./static/images/fig-system-960.webp 960w, ./static/images/fig-system-1370.webp 1370w"
+            <!-- ?v= changes whenever these images are replaced, so browsers that kept the old ones fetch the new ones. -->
+            <source type="image/webp"
+              srcset="./static/images/fig-system-960.webp?v=346776c0 960w, ./static/images/fig-system-1370.webp?v=346776c0 1370w"
               sizes="(min-width: 1024px) 960px, calc(100vw - 48px)">
-            <img src="./static/images/fig-system-960.jpg" width="960" height="700" loading="lazy" decoding="async"
+            <img src="./static/images/fig-system-960.jpg?v=346776c0" width="960" height="649" loading="lazy" decoding="async"
               alt="Top: the BlueROV2 Heavy used in the experiments, with its parts labeled: eight T200 thrusters, a Water
               Linked DVL A50, a lithium-ion battery (14.8 V, 18 Ah), a MarineSitu C3 stereo camera, four Lumen Subsea
               lights, the motor controller housing, and a Newton Subsea gripper. Bottom: the system diagram. On the

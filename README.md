@@ -130,6 +130,8 @@ If a figure changes shape, update the `height` of its `<img>` in `index.html` (t
 update its `alt` text if it shows something new: screen readers read the `alt` text in place of the figure.
 If a system picture is replaced by one of a different size, change 1370 to the width of its larger picture
 in the new PDF (`pdfimages -list pic/system.pdf` shows it), here and in the `srcset` in `index.html`.
+When an image is replaced under the same file name, change the `?v=` after its file names in `index.html`
+(the system figure has one), or add one: browsers may otherwise show the old image for up to 10 minutes.
 
 The table in Where Precision Comes From is Table I of the paper, written out in `index.html` with its caption.
 To change a result, edit its cell; `<strong>` marks the best result in each row.
