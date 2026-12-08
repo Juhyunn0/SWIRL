@@ -138,17 +138,18 @@ To change a result, edit its cell; `<strong>` marks the best result in each row.
 
 ## Fill in the links
 
-The Paper, arXiv, Video and Code links show on the page but do nothing until they have an address.
-Each one is in `index.html` twice: in the bar at the top of the cover (1024px and wider) and as a button
-under the authors (phones and tablets). For each link, add `href="..."` to both of its `<a>` tags and
-delete `title="Coming soon"` from both.
+Each of the Paper, arXiv, Video and Code links is in `index.html` twice: in the bar at the top of the cover
+(1024px and wider) and as a button under the authors (phones and tablets). Paper and arXiv open the paper's
+arXiv page, https://arxiv.org/abs/2612.09232. Video and Code show on the page but do nothing until they
+have an address: for each, add `href="..."` to both of its `<a>` tags and delete `title="Coming soon"`
+from both. To change an address, change it in both places.
 
-To host the paper PDF here, as UMI-Underwater does, save it in `static/pdfs/` and link it as
+To host the paper PDF here instead, as UMI-Underwater does, save it in `static/pdfs/` and link Paper to
 `./static/pdfs/<name>.pdf`. When Paper links to a PDF, put `<span class="is-sr-only"> (PDF)</span>` after
 `<span>Paper</span>` in both places, so screen readers say that it opens a PDF.
 
-Once the paper is on arXiv, update the BibTeX at the end of the page (for example, replace
-`journal = {Preprint}` with the arXiv identifier or the venue).
+The BibTeX at the end of the page still says `journal = {Preprint}`; replace it with the arXiv identifier
+(2612.09232) or, later, the venue.
 
 ## Authors
 
