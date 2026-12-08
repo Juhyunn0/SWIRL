@@ -148,8 +148,8 @@ To host the paper PDF here instead, as UMI-Underwater does, save it in `static/p
 `./static/pdfs/<name>.pdf`. When Paper links to a PDF, put `<span class="is-sr-only"> (PDF)</span>` after
 `<span>Paper</span>` in both places, so screen readers say that it opens a PDF.
 
-The BibTeX at the end of the page still says `journal = {Preprint}`; replace it with the arXiv identifier
-(2612.09232) or, later, the venue.
+The BibTeX at the end of the page cites the arXiv preprint (`journal = {arXiv preprint arXiv:2612.09232}`);
+when the paper appears at a venue, replace that line.
 
 ## Authors
 
